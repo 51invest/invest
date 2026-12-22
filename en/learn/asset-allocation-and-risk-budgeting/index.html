@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en" data-theme="light" data-theme-mode="auto"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Asset Allocation and Risk Budgeting · 51Invest</title><meta name="description" content="Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by leverage, correlation and estimation error."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/"><link rel="alternate" hreflang="zh-CN" href="https://invest.51invest.com/learn/asset-allocation-and-risk-budgeting/" />
+    <link rel="alternate" hreflang="en" href="https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/" />
+    <link rel="alternate" hreflang="x-default" href="https://invest.51invest.com/learn/asset-allocation-and-risk-budgeting/" /><link rel="alternate" type="application/rss+xml" title="51Invest RSS" href="https://51invest.com/en/rss.xml"><meta property="og:site_name" content="51invest"><meta property="og:type" content="article"><meta property="og:title" content="Asset Allocation and Risk Budgeting · 51Invest"><meta property="og:description" content="Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by leverage, correlation and estimation error."><meta property="og:url" content="https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/"><meta property="og:image" content="https://51invest.com/_astro/invest.BvA4ePpS.png"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Asset Allocation and Risk Budgeting · 51Invest"><meta name="twitter:description" content="Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by leverage, correlation and estimation error."><meta name="twitter:image" content="https://51invest.com/_astro/invest.BvA4ePpS.png"><meta property="article:published_time" content="2026-11-23"><meta property="article:modified_time" content="2026-12-21"><meta property="article:section" content="Method"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Asset Allocation and Risk Budgeting","description":"Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by leverage, correlation and estimation error.","inLanguage":"en","mainEntityOfPage":"https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/","datePublished":"2026-11-23","dateModified":"2026-12-21","articleSection":"Method","author":{"@type":"Organization","name":"51invest AI 编辑部","url":"https://51invest.com/"},"publisher":{"@type":"Organization","name":"51invest","url":"https://51invest.com/","logo":{"@type":"ImageObject","url":"https://51invest.com/_astro/neutral-256.BHYlj1ou.png"}},"image":["https://51invest.com/_astro/neutral-256.BHYlj1ou.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://51invest.com/en/"},{"@type":"ListItem","position":2,"name":"Investing","item":"https://invest.51invest.com/en/"},{"@type":"ListItem","position":3,"name":"Asset Allocation and Risk Budgeting","item":"https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/"}]}]}</script><link rel="icon" type="image/png" href="/_astro/neutral-128.BcBM7PSp.png"><script>
+  (() => {
+    const root = document.documentElement;
+    const readCookie = key => {
+      try {
+        return document.cookie.split('; ').find(value => value.startsWith(`51invest-${key}=`))?.split('=').slice(1).join('=') ?? null;
+      } catch {
+        return null;
+      }
+    };
+    const readLocal = key => {
+      try {
+        return localStorage.getItem(`51invest-${key}`);
+      } catch {
+        return null;
+      }
+    };
+    const storedTheme = readCookie('theme') || readLocal('theme');
+    const mode = ['light', 'dark', 'auto'].includes(storedTheme) ? storedTheme : 'auto';
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      root.dataset.theme = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      root.dataset.themeMode = mode;
+    };
+    apply();
+    media.addEventListener('change', () => {
+      if (root.dataset.themeMode === 'auto') apply();
+    });
+    // Cross-subdomain language preference: on a site root, honour the shared
+    // English preference once; explicit /en/ links and the language switch keep working.
+    try {
+      const storedLanguage = readCookie('language');
+      if (storedLanguage === 'en' && location.pathname === '/' && !location.search.includes('noredirect')) {
+        location.replace(`/en/${location.search}${location.hash}`);
+      }
+    } catch {
+      /* Navigation must never fail because storage is unavailable. */
+    }
+  })();
+</script><script>
+      (() => {
+        const host = location.hostname;
+        if (host === 'www.51invest.com' || (host === '51invest.com' && location.protocol === 'http:')) {
+          location.replace(`https://51invest.com/${location.pathname}${location.search}${location.hash}`);
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.wLBjlFPc.css"></head> <body>  <a class="skip-link" href="#main">Skip to content</a> <header class="site-header"> <div class="container core-header-inner"> <a class="brand" href="/en/" aria-label="Investing · 51Invest"> <span class="brand-mascot"><img src="/_astro/neutral-96.C_O3EMQo.webp" srcset="/_astro/neutral-96.C_O3EMQo.webp 96w, /_astro/neutral-192.DqZtmO9K.webp 192w" sizes="34px" width="34" height="34" alt class="mascot" loading="eager" fetchpriority="high" decoding="async"></span> <span class="brand-copy"> <span class="brand-name">Investing</span> <span class="brand-caption">51INVEST</span> </span> </a> <nav class="core-desktop-nav" aria-label="Site navigation"> <a class="core-nav-link" href="https://51invest.com/en/"> Home </a><a class="core-nav-link" href="https://economics.51invest.com/en/"> Economics </a><a class="core-nav-link" href="https://finance.51invest.com/en/"> Finance </a><a class="core-nav-link active" href="/en/" aria-current="page"> Invest </a><a class="core-nav-link" href="https://history.51invest.com/en/"> History </a><a class="core-nav-link" href="https://curriculum.51invest.com/en/"> Curriculum </a><a class="core-nav-link" href="https://charts.51invest.com/en/"> Charts </a><a class="core-nav-link" href="https://ai.51invest.com/en/"> AI Tools </a><a class="core-nav-link" href="https://nav.51invest.com/"> Nav </a> </nav> <div class="core-header-tools"> <a class="icon-button" href="/learn/asset-allocation-and-risk-budgeting/" hreflang="zh-CN" lang="zh-CN" data-language-link="zh" aria-label="切换到中文" title="切换到中文"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>     <path d="M4 5h10"></path><path d="M9 3v2"></path><path d="M6 5c0 5 3 8 8 9"></path><path d="M12 11c-1 4-4 7-8 8"></path><path d="m14 20 4-10 4 10"></path><path d="M15.5 17h5"></path>            </svg> <span>中文</span> </a> <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="Change theme" title="Change theme" data-label-auto="Theme: auto" data-label-light="Theme: light" data-label-dark="Theme: dark"> <span class="theme-icon" data-theme-icon="auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>        <circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5v17"></path><path d="M12 7a5 5 0 0 1 0 10" fill="currentColor" stroke="none"></path>         </svg></span> <span class="theme-icon" data-theme-icon="light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>       <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>          </svg></span> <span class="theme-icon" data-theme-icon="dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>           </svg></span> <span class="theme-text" data-theme-text="auto">Auto</span> <span class="theme-text" data-theme-text="light">Light</span> <span class="theme-text" data-theme-text="dark">Dark</span> </button> </div> </div> </header> <main id="main" class="site-main" data-pagefind-body>  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div> <div class="container"> <nav class="breadcrumbs" aria-label="Breadcrumb"> <a href="https://51invest.com/en/" data-main-home>Home</a> <span class="sep">/</span> <a href="/en/">Investing</a> <span class="sep">/</span> <span aria-current="page">Asset Allocation and Risk Budgeting</span> </nav> </div> <article> <header class="article-header"> <div class="container"> <span class="article-type">Method</span> <h1 class="article-title">Asset Allocation and Risk Budgeting</h1> <p class="article-summary">Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by leverage, correlation and estimation error.</p>  <div class="meta-grid"> <div class="meta-item"><span>Module</span><strong>INV-M11 · 组合与资产配置</strong></div> <div class="meta-item"><span>Level</span><strong>Systematic</strong></div> <div class="meta-item"><span>Read</span><strong>13 min · 19 sections</strong></div> </div> <p class="demo-jump"> <a href="#demo-risk"> This article has an interactive demo <span aria-hidden="true">↓</span> </a> </p> </div> </header> <div class="container article-layout"> <div class="article-body"> <div class="article-toc-mobile"> <details> <summary>Contents · 19 sections</summary> <ol> <li><a href="#section-1">Problem and output</a></li><li><a href="#section-2">Inputs and data requirements</a></li><li><a href="#section-3">Assumptions</a></li><li><a href="#section-4">Steps</a></li><li><a href="#section-5">Interpreting the result</a></li><li><a href="#section-6">Failure conditions</a></li><li><a href="#section-7">Verification</a></li><li><a href="#section-8">Reproduction</a></li><li><a href="#section-9">Reading and review</a></li><li><a href="#section-10">Figure</a></li><li><a href="#section-11">Reading checklist</a></li><li><a href="#section-12">Further check</a></li><li><a href="#section-14">Boundary case: when correlation rises, the risk budget breaks</a></li><li><a href="#section-15">Related</a></li><li><a href="#section-16">Figures in plain language</a></li><li><a href="#section-17">Exercises</a></li><li><a href="#section-18">Archival and documentary photographs</a></li><li><a href="#section-19">Source-to-claim map</a></li><li><a href="#section-20">Sources</a></li> </ol> </details> </div> <h2 id="section-1">Problem and output</h2>
+<p>Asset allocation decides how capital is divided among stocks, bonds, cash and other assets; risk budgeting decides how total risk is distributed across them. The outputs are target weights, risk contributions, constraints and monitoring rules, not the highest-return portfolio. Risk budgeting answers who is using the risk, not who looks largest by capital.</p>
+<p>Correlations are a required input because OpenStax explains that diversification reduces firm-specific risk but not systematic risk, and that portfolio volatility is not a simple average of asset volatilities but depends on the volatilities and the correlations, with lower correlation giving greater diversification [2].</p>
+<h2 id="section-2">Inputs and data requirements</h2>
+<p>Inputs include volatilities, correlations and the covariance matrix, the investment horizon, liquidity, leverage and concentration limits. Expected returns are optional; risk budgeting does not centre on them. State the frequency, window, currency and missing-data treatment, and do not hide gaps with forward filling. The example uses hypothetical stocks and bonds: volatility 16% and 6%, correlation 0.20, and starting weights 60/40.</p>
+<p>Spreading a portfolio across asset classes such as stocks, bonds and cash, sized by investment horizon and risk tolerance, is the SEC investor guide’s definition of asset allocation; the same guide notes that rebalancing returns the portfolio to that allocation and must take trading costs and tax consequences into account [1].</p>
+<h2 id="section-3">Assumptions</h2>
+<p>Second moments are stable within the sample; there are no trading costs; rebalancing follows a rule; long-only means no leverage, and any leverage is stated separately; risk is measured by volatility. All numbers are teaching assumptions.</p>
+<h2 id="section-4">Steps</h2>
+<ol>
+<li>Portfolio variance: <code>σ² = 0.6²×0.16² + 0.4²×0.06² + 2×0.6×0.4×0.20×0.16×0.06 = 0.010714</code>, so <code>σ = 10.35%</code>.</li>
+<li>Marginal risk contribution: <code>MRC_i = (Σw)_i/σ</code>. Stocks 0.1558, bonds 0.0250.</li>
+<li>Risk contribution: <code>RC_i = w_i×MRC_i</code>. Stocks 9.35 percentage points, bonds 1.00, totalling 10.35.</li>
+<li>Risk shares: stocks 90.3%, bonds 9.7%. Capital of 60% carries about 90% of the risk.</li>
+<li>For a 70/30 risk budget, the long-only solution is about 38.5% stocks and 61.5% bonds, with volatility falling to 7.78%.</li>
+<li>To restore volatility of 10.35%, leverage of about 1.33 times is needed, giving 51.1%/81.9% and a total of 133.0%.</li>
+<li>Record the constraints, rebalancing threshold and the monitoring convention for risk contributions.</li>
+</ol>
+<p>The formal definition of risk budgeting comes from the arXiv paper: a portfolio strategy in which each asset is to contribute a prespecified amount to the aggregate risk of the portfolio, with risk budgeting portfolios estimated from simulated returns [3].</p>
+<h2 id="section-5">Interpreting the result</h2>
+<p>60/40 is a capital ratio, not a risk ratio. A low-volatility, low-correlation asset needs a larger capital weight to contribute the same risk; pure risk budgeting does not take expected returns as an input, so it cannot promise a return or beat 60/40. Covariances change with regime and sample, so risk contributions are estimates; leverage adds financing costs and margin calls. The risk-budget split is itself a governance choice: write down why it was chosen, who approved it and when it will be reviewed.</p>
+<h2 id="section-6">Failure conditions</h2>
+<ul>
+<li>extrapolating historical covariances</li>
+<li>correlations often rise in stress and diversification can weaken sharply. This conditional caution is the article&#39;s own: none of the three registered sources (SEC, OpenStax 15.2, the arXiv abstract) states that empirical result, and the article does not assert that correlations converge to one. </li>
+<li>volatility windows that are too short or mix frequencies</li>
+<li>ignoring tails, non-normality and liquidity</li>
+<li>treating risk budgets as return forecasts</li>
+<li>constraints that rule out the theoretical weights</li>
+<li>budget shares disconnected from goals or liability horizons</li>
+<li>leverage magnifying losses and forced liquidation</li>
+</ul>
+<h2 id="section-7">Verification</h2>
+<p>Use rolling windows and different frequencies; recompute risk contributions under stress; compare with equal weight, 60/40 and target-date funds; check out-of-sample risk shares; report estimation error, turnover and constraint effects; test whether the conclusion depends on the volatility measure.</p>
+<h2 id="section-8">Reproduction</h2>
+<p><code>σ = √(wᵀΣw)</code>; <code>MRC_i = (Σw)_i/σ</code>; <code>RC_i = w_i×MRC_i</code>; <code>ΣRC_i = σ</code>. Example: <code>0.0935 + 0.0100 = 0.1035</code>.</p>
+<h2 id="section-9">Reading and review</h2>
+<p>Asset allocation is not dividing money equally across asset classes; it allocates by risk contribution. Equities are volatile and bonds calm, so equal dollar weights often let equities dominate portfolio risk; risk budgeting gives low-volatility assets larger weights to contribute equally. Covariance drives diversification: when correlations rise, portfolio risk is not a linear sum of weights. Leverage scales return and also correlation and liquidity risk; rebalancing rules must include drift, cost and taxes. Public references for the institutional definitions are cited [4]; all worked numbers are teaching assumptions.</p>
+<h2 id="section-10">Figure</h2>
+<figure>
+  <svg role="img" aria-labelledby="fig-asset-allocation-and-risk-budgeting-title fig-asset-allocation-and-risk-budgeting-desc" viewBox="0 0 470 302" width="100%">
+<title id="fig-asset-allocation-and-risk-budgeting-title">Asset Allocation and Risk Budgeting: weights and risk contributions</title>
+<desc id="fig-asset-allocation-and-risk-budgeting-desc">60/40 capital: 60%, 40%; Risk contribution: 90.3%, 9.7%; 70/30 risk budget: 38.5%, 61.5%</desc>
+<rect x="0.5" y="0.5" width="469" height="301" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+    <rect x="20" y="14" width="9" height="9" rx="2" fill="var(--accent)"/>
+    <text x="35" y="22" font-size="10" fill="var(--secondary)" font-family="inherit">Equity</text>
+    <rect x="95" y="14" width="9" height="9" rx="2" fill="var(--gold)"/>
+    <text x="110" y="22" font-size="10" fill="var(--secondary)" font-family="inherit">Bonds</text>
+    <line x1="162" y1="34" x2="162" y2="284" stroke="var(--border)" stroke-width="1"/>
+  <text x="20" y="68" font-size="10.4" font-weight="500" fill="var(--secondary)" text-anchor="start" font-family="inherit"><tspan x="20" dy="0">60/40 capital</tspan></text>
+        <rect x="162" y="60" width="138" height="15" rx="2" fill="var(--accent)"/>
+        <text x="306" y="72" font-size="9.6" font-weight="600" fill="var(--text)" font-family="inherit">60%</text>
+        <rect x="162" y="82" width="92" height="15" rx="2" fill="var(--gold)"/>
+        <text x="260" y="94" font-size="9.6" font-weight="600" fill="var(--text)" font-family="inherit">40%</text>
+      <text x="20" y="144" font-size="10.4" font-weight="500" fill="var(--secondary)" text-anchor="start" font-family="inherit"><tspan x="20" dy="0">Risk contribution</tspan></text>
+        <rect x="162" y="136" width="207.69" height="15" rx="2" fill="var(--accent)"/>
+        <text x="375.69" y="148" font-size="9.6" font-weight="600" fill="var(--text)" font-family="inherit">90.3%</text>
+        <rect x="162" y="158" width="22.31" height="15" rx="2" fill="var(--gold)"/>
+        <text x="190.31" y="170" font-size="9.6" font-weight="600" fill="var(--text)" font-family="inherit">9.7%</text>
+      <text x="20" y="220" font-size="10.4" font-weight="500" fill="var(--secondary)" text-anchor="start" font-family="inherit"><tspan x="20" dy="0">70/30 risk budget</tspan></text>
+        <rect x="162" y="212" width="88.55" height="15" rx="2" fill="var(--accent)"/>
+        <text x="256.55" y="224" font-size="9.6" font-weight="600" fill="var(--text)" font-family="inherit">38.5%</text>
+        <rect x="162" y="234" width="141.45" height="15" rx="2" fill="var(--gold)"/>
+        <text x="309.45" y="246" font-size="9.6" font-weight="600" fill="var(--text)" font-family="inherit">61.5%</text>
+</svg>
+  <figcaption>Figure 1: Capital weights versus risk contributions in a 60/40 portfolio, and the long-only solution for a 70/30 risk budget. Bars start at zero; the values are the article’s illustrative assumptions.</figcaption>
+</figure>
+
+<h2 id="section-11">Reading checklist</h2>
+<p>A final check is the rebalancing band: too tight raises cost, too wide lets risk drift. Backtest the band with realistic spreads, taxes and cash flows. Report risk contribution before and after rebalancing, not only the return improvement.</p>
+<h2 id="section-12">Further check</h2>
+<p>Before applying “Asset Allocation and Risk Budgeting”, test the weakest link between “asset allocation” and “risk budgeting”. Write down the observable proxy, the direction of the causal link and the condition under which the link reverses. Then ask whether the data are measured at the same frequency and definition as the decision, and whether a cost or lag sits between the signal and the outcome. If the chain cannot be stated without hand-waving, the result is a description, not a usable claim. Run one counterexample and one stress case before extending the conclusion to another market, period or population.</p>
+<h3 id="section-13">Decision sheet: asset allocation, risk budgeting and risk contribution on one table</h3>
+<p>This portfolio sheet starts with constraints, not views. For “Asset Allocation and Risk Budgeting”, ask what the liabilities, horizon, tax base and tradable universe are, and in which account and horizon “asset allocation” and “risk budgeting” are compared. This is a method article: write the inputs, steps and failure conditions in full.</p>
+<p>First, the scope of asset allocation: total return or price return, before or after tax, local currency or foreign currency? “treating correlation as causation” usually puts returns from different accounts and horizons into one table. Align currency, fees and rebalancing frequency before ranking.</p>
+<p>Next, the relationship between risk budgeting and risk contribution: how much risk budget, correlation, liquidity and trading cost change, and which portfolio line absorbs the effect. If a link is only an assumption, mark it; do not present it as a realised fact.</p>
+<p>INV-018: Then, the worked example: copy the currency, fees, rebalancing frequency and original values into one table and recompute, then change one parameter to see whether the result flips. If the result holds only under one assumption, put that assumption in the header; a conclusion that flips with the assumption is a scenario, not an allocation rule.</p>
+<p>INV-018: Finally, the refutation: if correlation rises, liquidity falls or after-tax return is eaten by fees, does the advantage of asset allocation survive? Write the switch condition into the sheet, so you know when to trim, switch or do nothing.</p>
+<p>INV-018: Bring liabilities and horizon back. Long liabilities with short-duration assets, or floating liabilities with fixed income, can make an “average return” fail at the wrong moment. The sheet needs a cash-flow maturity ladder, not only expected return and volatility.</p>
+<p>INV-018: If only one line can survive, keep the rebalancing rule for risk contribution: which signal triggers, how often to check, and the trading-cost cap. Compress the rest, but not this line; it decides whether the allocation can be executed consistently.</p>
+<p>INV-018: This sheet is not a one-off exercise. Whenever a new number appears, return to the asset allocation or risk contribution cell and ask whether it changes the scope, the mechanism or the boundary; if it changes only the narrative and not an observable result, keep it out of the conclusion.</p>
+<p>INV-018: When archiving the sheet for “Asset Allocation and Risk Budgeting”, write the asset allocation and risk contribution headers in full, with one line each for date, data version and source link; when new data arrives, check the table item by item to see which cell changes first and which sentence is deleted first. Without that line, review becomes retelling; with it, the next judgment has a starting point.</p>
+<p>INV-018: How to use the source: see the full citation at the end of the article. It supports the method or scope, not an investment recommendation. Cite author, title, year and access date in full, and do not treat a historical example as future return.</p>
+<h2 id="section-14">Boundary case: when correlation rises, the risk budget breaks</h2>
+<p>Use the article&#39;s assumptions: stock volatility 16%, bond volatility 6%, capital weights 60/40. At a correlation of 0.20, portfolio variance is 0.010714 and total volatility 10.35%; stock risk contribution is 9.35 percentage points and bond 1.00, or about 90.3%/9.7% of risk.</p>
+<p>Change the correlation to 0.80 while keeping 60/40 capital weights. Variance becomes 0.013478 and total volatility 11.61%; stock risk contribution is about 9.52 points and bond 2.08, or about 82%/18%. Capital weights did not change, but the risk split moved from 90/10 to 82/18. “60/40” is a capital recipe, not a risk recipe.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Correlation</th>
+<th align="right">Total volatility</th>
+<th align="right">Stock risk share</th>
+<th align="right">Bond risk share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0.20</td>
+<td align="right">10.35%</td>
+<td align="right">90.3%</td>
+<td align="right">9.7%</td>
+</tr>
+<tr>
+<td align="right">0.80</td>
+<td align="right">11.61%</td>
+<td align="right">82%</td>
+<td align="right">18%</td>
+</tr>
+</tbody></table>
+<p>A 70/30 risk budget under long-only constraints needs about 38.5% stock and 61.5% bonds at correlation 0.20; at 0.80 the same risk budget must be solved again, not carried over. More important, covariance is estimated from a window: correlations rise in crises and fall in calm periods. Levering up on a calm-period estimate understates stress risk.</p>
+<p>The boundaries are: correlation is not constant, risk contribution is not capital weight, and leverage cannot replace diversification. If the rolling correlation estimate jumps, downgrade the risk budget to a range and state the rebalancing rule; do not call risk “allocated” on the strength of one point estimate.</p>
+<h2 id="section-15">Related</h2>
+<ul>
+<li>Required prerequisite: Diversification and Common Risk (INV-017).</li>
+<li>Related reading: Diversification and Common Risk (INV-017), Position Sizing and Rebalancing (INV-019), Risk Premium (FIN-013), Covariance and Correlation (RES-010).</li>
+<li>Background entry points: [5][6]; for finding official data and rules on the topic, not a substitute for evidence in the body.</li>
+</ul>
+<h2 id="section-16">Figures in plain language</h2>
+<p>The three figures below check the mechanism, boundary and comparison in this article; labels come from its own sections, not new data.</p>
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-chain-title fig-batch-chain-desc" viewBox="0 0 340 304" width="100%">
+    <title id="fig-batch-chain-title">Asset Allocation and Risk Budgeting: mechanism chain</title>
+    <desc id="fig-batch-chain-desc">Asset Allocation and Risk Budgeting — three-step structure: problem, mechanism, judgment. Labels come from the article's sections, not new data.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Asset Allocation and Risk Budgeting: mechanism chain</text>
+    <text x="14" y="38" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Labels come from the article's sections; all three steps matter.</text>
+    <line x1="14" y1="46" x2="326" y2="46" stroke="var(--border)" stroke-width="1"/>
+    <g>
+      <rect x="14" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="22" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Problem</text>
+      <text x="22" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Use a two-asset</text>
+      <text x="22" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">hypothetical…</text>
+      <text x="22" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Use a two-asset</text>
+      <text x="22" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">hypothetical</text>
+      <text x="22" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">example to</text>
+      <text x="22" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">distinguish</text>
+      <text x="22" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">capital weights…</text>
+    </g>
+      <g>
+      <rect x="123" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="131" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Reproduction</text>
+      <text x="131" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Reproduction: σ</text>
+      <text x="131" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">= √(wᵀΣw); MRC_i…</text>
+      <text x="131" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Reproduction: σ</text>
+      <text x="131" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">= √(wᵀΣw);</text>
+      <text x="131" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">MRC_i = (Σw)_i/σ</text>
+      <text x="131" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">; RC_i = w_i×MRC</text>
+      <text x="131" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">_i; ΣRC_i = σ.…</text>
+    </g>
+      <g>
+      <rect x="232" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="240" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Inputs and data requirements</text>
+      <text x="240" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Inputs include</text>
+      <text x="240" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">volatilities…</text>
+      <text x="240" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Inputs include</text>
+      <text x="240" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">volatilities,</text>
+      <text x="240" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">correlations</text>
+      <text x="240" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">and the covarian</text>
+      <text x="240" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">ce matrix, the…</text>
+    </g>
+    <line x1="108" y1="144" x2="123" y2="144" stroke="var(--border)" stroke-width="1.1"/>
+    <path d="M120 140 L125 144 L120 148" fill="none" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="217" y1="144" x2="232" y2="144" stroke="var(--border)" stroke-width="1.1"/>
+    <path d="M229 140 L234 144 L229 148" fill="none" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="14" y1="250" x2="326" y2="250" stroke="var(--border)" stroke-width="1"/>
+    <text x="14" y="266" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Reading order: test the problem, then the mechanism, then whether the judgment overreaches.</text>
+    <text x="14" y="280" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">If a middle step lacks evidence, later conclusions are hypotheses, not facts.</text>
+    <text x="14" y="294" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Structural illustration, not a new data chart; sample is the article's own argument.</text>
+  </svg>
+  <figcaption>Figure 2: Asset Allocation and Risk Budgeting — mechanism chain: problem, mechanism, judgment. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-boundary-title fig-batch-boundary-desc" viewBox="0 0 340 244" width="100%">
+    <title id="fig-batch-boundary-title">Asset Allocation and Risk Budgeting: boundary</title>
+    <desc id="fig-batch-boundary-desc">Separates conditions where the claim holds from those where it fails; a local example is not universal.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Asset Allocation and Risk Budgeting: when does it hold?</text>
+    <line x1="14" y1="34" x2="326" y2="34" stroke="var(--border)" stroke-width="1"/>
+    <rect x="14" y="44" width="312" height="38" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="170" y="62" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="middle">Check the conditions before the conclusion</text>
+    <text x="170" y="75" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="middle">If conditions, definitions or samples change, recompute the conclusion</text>
+    <line x1="170" y1="82" x2="90" y2="104" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="170" y1="82" x2="250" y2="104" stroke="var(--border)" stroke-width="1.1"/>
+    <rect x="14" y="104" width="148" height="100" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="24" y="122" font-size="8.6" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Holds</text>
+    <text x="24" y="138" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">extrapolating historical</text>
+      <text x="24" y="154" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">covariances correlations</text>
+      <text x="24" y="170" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">often rise in stress and</text>
+      <text x="24" y="186" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">diversification can weaken…</text>
+    <rect x="178" y="104" width="148" height="100" rx="8" fill="var(--gold)" opacity="0.18" stroke="var(--border)"/>
+    <text x="188" y="122" font-size="8.6" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Fails / rewrite</text>
+    <text x="188" y="138" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Asset allocation decides</text>
+      <text x="188" y="154" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">how capital is divided</text>
+      <text x="188" y="170" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">among stocks, bonds, cash</text>
+      <text x="188" y="186" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">and other assets; risk…</text>
+    <line x1="14" y1="216" x2="326" y2="216" stroke="var(--border)" stroke-width="1"/>
+    <text x="14" y="232" font-size="8.3" fill="var(--muted)" font-family="inherit" text-anchor="start">Boundary illustration; sample is the article's own argument; units as stated in the text.</text>
+  </svg>
+  <figcaption>Figure 3: Asset Allocation and Risk Budgeting — boundary: when the claim holds, and when it fails. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-compare-title fig-batch-compare-desc" viewBox="0 0 340 252" width="100%">
+    <title id="fig-batch-compare-title">Asset Allocation and Risk Budgeting: object, conditions and common mistakes</title>
+    <desc id="fig-batch-compare-desc">Three rows compare the concept, its conditions and common mistakes; comparison is not equivalence and does not replace a definition.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Asset Allocation and Risk Budgeting: object, conditions and common mistakes at a glance</text>
+    <line x1="14" y1="34" x2="326" y2="34" stroke="var(--border)" stroke-width="1"/>
+    <text x="82" y="46" font-size="8.4" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">This article</text>
+    <text x="200" y="46" font-size="8.4" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Commonly confused</text>
+    <g>
+      <rect x="14" y="52" width="312" height="58" fill="transparent" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="72" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Object</text>
+      <text x="82" y="72" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Use a two-asset</text>
+      <text x="82" y="88" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">hypothetical example…</text>
+      <text x="200" y="72" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Adjacent concepts / common claims</text>
+    </g>
+    <g>
+      <rect x="14" y="110" width="312" height="58" fill="var(--surface-2)" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="130" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Conditions</text>
+      <text x="82" y="130" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">extrapolating</text>
+      <text x="82" y="146" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">historical covariance…</text>
+      <text x="200" y="130" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Asset allocation decides how</text>
+      <text x="200" y="146" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">capital is divided among…</text>
+    </g>
+    <g>
+      <rect x="14" y="168" width="312" height="58" fill="transparent" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="188" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Check</text>
+      <text x="82" y="188" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Define first, then compare; never judge</text>
+      <text x="82" y="204" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">labels only</text>
+      <text x="200" y="188" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Correlation is not causation; a local case is not universal</text>
+    </g>
+    <text x="14" y="244" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Comparison illustration; sample is the article's own argument; units as stated in the text.</text>
+  </svg>
+  <figcaption>Figure 4: Asset Allocation and Risk Budgeting — comparison of object, conditions and common mistakes. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<h2 id="section-17">Exercises</h2>
+<ol>
+<li><strong>Calculation.</strong> What is the bond risk share of the 60/40 portfolio?</li>
+<li><strong>Reasoning.</strong> Why is the stock weight below 50% under a 70/30 risk budget?</li>
+<li><strong>Conditions.</strong> What happens to total volatility and the bond risk share if correlation rises to 0.80?</li>
+<li>Explain the causal chain between “asset allocation” and “risk budgeting” with the article&#39;s framework, and name one observable indicator.</li>
+<li>In &quot;Asset Allocation and Risk Budgeting&quot;: Change the base-case number to another value, recompute once, and explain the direction and size of the result.</li>
+<li><strong>Three-sentence explanation.</strong> Explain the central conclusion of &quot;Asset Allocation and Risk Budgeting&quot; to a reader with no background in no more than three sentences. Include one limitation and avoid undefined jargon.</li>
+<li><strong>Figure reading.</strong> Examine Figure 1, &quot;the figure&quot;: explain in your own words what the two compared items or variables mean, and identify the detail most likely to be misread as causation.</li>
+<li><strong>Source check (advanced).</strong> In &quot;Asset Allocation and Risk Budgeting&quot;, which claim does registered core source [1] (&quot;Beginners&#39; Guide to Asset Allocation, Diversification, and Rebalancing&quot;) support? State the claim and give two checks for the source&#39;s currency and definition.</li>
+<li><strong>Cross-article synthesis (advanced).</strong> The Related section notes: Required prerequisite: Diversification and Common Risk (INV-017). Using the core concepts of &quot;Asset Allocation and Risk Budgeting&quot;, explain this connection and state one difference in question, evidence or boundary between this article and one of the related articles.</li>
+<li><strong>Concept check.</strong> In 2–3 sentences, explain the core concept of &quot;Asset Allocation and Risk Budgeting&quot; and state one assumption or boundary.</li>
+<li><strong>Figure check.</strong> Read Figure 1 of &quot;Asset Allocation and Risk Budgeting&quot;: Asset Allocation and Risk Budgeting: weights and risk contributions. Describe what it shows (object, unit or sample) and one relationship visible in it.</li>
+</ol>
+<details>
+<summary>Suggested answers</summary>
+
+<p><strong>1.</strong> About 9.7%.</p>
+<p><strong>2.</strong> Bonds are less volatile, so contributing 30% of risk requires a larger capital weight; stocks are more volatile and contribute most of the risk with less capital.</p>
+<p><strong>3.</strong> Total volatility rises from 10.35% to 11.61%, and the bond risk share rises from 9.7% to about 17.9% (stocks fall to about 82.1%).</p>
+<p><strong>8.</strong> Reference answer: source [1] is U.S. Securities and Exchange Commission, &quot;Beginners&#39; Guide to Asset Allocation, Diversification, and Rebalancing&quot; (<a href="https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm" rel="noopener noreferrer">https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm</a>, accessed 2026-10-30), registered as a core source; its supported claim is row [1] of the source-to-claim map — answers should state that claim in their own words and say whether it is a definition, statistical measure or institutional background. Currency and definition checks: (1) compare the access date with the reference period or clause version cited in the article; (2) re-open the source page to confirm the indicator code, units or clause wording have not changed, and if they have, re-check the claim against the source-to-claim map.</p>
+<p><strong>9.</strong> Reference answer: Required prerequisite: Diversification and Common Risk (INV-017). In light of the article&#39;s core idea: Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by… Also state the boundary or counterexample: Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by… The difference from a related article can lie in the object of study, data or sample definition, or the conditions under which the conclusion travels; credit any answer consistent with the texts.</p>
+<p><strong>10.</strong> Reference answer: Use a two-asset hypothetical example to distinguish capital weights from risk contributions, compute volatility, marginal risk contribution and risk budgets, and show the limits imposed by…</p>
+<p><strong>11.</strong> Reference answer — Figure 1, &quot;Asset Allocation and Risk Budgeting: weights and risk contributions&quot;. Caption: Figure 1: Capital weights versus risk contributions in a 60/40 portfolio, and the long-only solution for a 70/30 risk budget. Bars start at zero; the values are the article’s illustrative assumptions.</p>
+</details>
+
+<h2 id="section-18">Archival and documentary photographs</h2>
+<p>These photographs supplement the objects, institutions or historical background discussed above. They come from open-licence sources that permit commercial reuse and adaptation; they support the text and do not replace its explanatory or data figures.</p>
+<figure class="photo-figure" id="photo-PH-INV-018-01">
+  <picture>
+    <source type="image/webp" srcset="/photos/PH-INV-018-01/PH-INV-018-01-640.webp 640w, /photos/PH-INV-018-01/PH-INV-018-01-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 720px">
+    <img src="/photos/PH-INV-018-01/PH-INV-018-01-1024.webp" alt="Documentary photograph of asset allocation and financial institutions" width="1024" height="1363" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>Photo 1: asset allocation and financial institutions. Documentary photograph (source date: 2025-08-27); see the original source page for date and location. <span class="photo-credit">Author: HDISMMSY POON YAU; source: Wikimedia Commons; licence: CC0; cropped, resized and converted to WebP. · <a href="https://commons.wikimedia.org/wiki/File:HK_CH_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_%E4%B8%AD%E5%9C%8B%E9%8A%80%E8%A1%8C%E5%A4%A7%E5%BB%88_old_Bank_of_China_Building_facade_tram_view_Bank_Street_August_2025_N13P_06.jpg" rel="noopener noreferrer">source page</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a></span></figcaption>
+</figure>
+
+<h2 id="section-19">Source-to-claim map</h2>
+<p>This table maps each registered source to the claim it supports, so readers can check each item in order. Numbering matches the source list below; it adds no new sources and does not use one source to support claims it does not cover.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Claim supported</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[1] U.S. Securities and Exchange Commission</td>
+<td>The guide explains that asset allocation divides a portfolio among asset categories such as stocks, bonds and cash and depends on time horizon and risk tolerance; rebalancing brings the portfolio back to its original mix and requires attention to transaction fees and tax consequences.</td>
+</tr>
+<tr>
+<td>[2] OpenStax, Rice University</td>
+<td>The section explains that diversification reduces firm-specific risk but not systematic risk; portfolio volatility is not a simple average of asset volatilities but depends on volatilities and correlations, with lower correlation producing greater diversification.</td>
+</tr>
+<tr>
+<td>[3] arXiv</td>
+<td>The abstract defines risk budgeting as a portfolio strategy in which each asset contributes a prespecified amount to the aggregate risk of the portfolio and estimates risk budgeting portfolios from simulated returns.</td>
+</tr>
+<tr>
+<td>[4] OpenStax</td>
+<td>Used to check the public definition or institutional background for “asset allocation” and “risk budgeting”; all worked numbers remain teaching assumptions.</td>
+</tr>
+<tr>
+<td>[5] Investor.gov</td>
+<td>Official data and institutional entry point for further reading only; specific numbers and judgements in the body still follow the original sources.</td>
+</tr>
+<tr>
+<td>[6] CFA Institute</td>
+<td>Official data and institutional entry point for further reading only; specific numbers and judgements in the body still follow the original sources.</td>
+</tr>
+<tr>
+<td>[7] World Bank</td>
+<td>The World Bank Open Data indicator “IDA resource allocation index (1=low to 6=high)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[8] World Bank</td>
+<td>The World Bank Open Data indicator “International aid disbursed to total education, USAID to Mozambique (USD million)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[9] World Bank</td>
+<td>The World Bank Open Data indicator “International aid disbursed to total education, USAID to Ethiopia (USD million)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[10] World Bank</td>
+<td>The World Bank Open Data indicator “International aid disbursed to total education, WFP to Ethiopia (USD million)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+</tbody></table>
+<h2 id="section-20">Sources</h2>
+<ol>
+<li>U.S. Securities and Exchange Commission. “Beginners&#39; Guide to Asset Allocation, Diversification, and Rebalancing.” <a href="https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm" rel="noopener noreferrer">https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm</a> (accessed 2026-10-30)</li>
+<li>Julie Dahlquist and Rainford Knight. “Principles of Finance, 15.2 Risk and Return to Multiple Assets.” OpenStax. <a href="https://openstax.org/books/principles-finance/pages/15-2-risk-and-return-to-multiple-assets" rel="noopener noreferrer">https://openstax.org/books/principles-finance/pages/15-2-risk-and-return-to-multiple-assets</a> (accessed 2026-10-30)</li>
+<li>Bernardo Freitas Paulo da Costa, Silvana M. Pesenti and Rodrigo S. Targino. “Risk Budgeting Portfolios from Simulations.” arXiv. <a href="https://arxiv.org/abs/2302.01196" rel="noopener noreferrer">https://arxiv.org/abs/2302.01196</a> (accessed 2026-10-30)</li>
+<li>Steven A. Greenlaw; David Shapiro; Daniel MacDonald, <em>Principles of Economics 3e, 1.1 What Is Economics, and Why Is It Important?</em>, OpenStax. <a href="https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important</a></li>
+<li>U.S. Securities and Exchange Commission. <em>Investor.gov</em>. Investor.gov. <a href="https://www.investor.gov/" rel="noopener noreferrer">https://www.investor.gov/</a> (accessed 2026-11-25)</li>
+<li>CFA Institute. <em>Refresher readings</em>. CFA Institute. <a href="https://www.cfainstitute.org/en/membership/professional-development/refresher-readings" rel="noopener noreferrer">https://www.cfainstitute.org/en/membership/professional-development/refresher-readings</a> (accessed 2026-11-25)</li>
+<li>World Bank. <em>IDA resource allocation index (1=low to 6=high) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/IQ.CPA.IRAI.XQ" rel="noopener noreferrer">https://data.worldbank.org/indicator/IQ.CPA.IRAI.XQ</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>International aid disbursed to total education, USAID to Mozambique (USD million) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/5.1.15_MOZ.TOTA.AID.USAID" rel="noopener noreferrer">https://data.worldbank.org/indicator/5.1.15_MOZ.TOTA.AID.USAID</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>International aid disbursed to total education, USAID to Ethiopia (USD million) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/5.1.16_ETH.TOTA.AID.USAID" rel="noopener noreferrer">https://data.worldbank.org/indicator/5.1.16_ETH.TOTA.AID.USAID</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>International aid disbursed to total education, WFP to Ethiopia (USD million) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/5.1.17_ETH.TOTA.AID.WFP" rel="noopener noreferrer">https://data.worldbank.org/indicator/5.1.17_ETH.TOTA.AID.WFP</a> (accessed 2026-12-19)</li>
+</ol>
+  <section class="article-demo" id="demo-risk" data-demo="risk" data-lang="en" aria-labelledby="demo-risk-title" data-check-done="All three are covered: the core of this article is in place." data-check-pending="One item is still open: go back to the matching section and retell it with a number or counterexample." data-check-count="Ticked"> <header class="demo-head"> <div class="demo-head-top"> <p class="demo-eyebrow">Worked demo</p> <button class="demo-reset" type="button" data-demo-reset>Reset</button> </div> <h2 id="demo-risk-title">A 60/40 portfolio does not carry 60/40 risk</h2> <p class="demo-intro">Capital weights decide how much you put in; risk contributions decide which sleeve drives portfolio volatility. Drag the weights and volatilities to see the shift.</p> </header>  <div class="demo-grid"> <div class="demo-controls"> <div class="demo-field"> <label for="risk-weight"><span>Equity weight (%)</span><output data-for="weight">60</output></label> <input id="risk-weight" data-role="weight" data-default="60" type="range" min="0" max="100" step="1" value="60"> </div> <div class="demo-field"> <label for="risk-equity-vol"><span>Equity volatility (%)</span><output data-for="equityVol">16</output></label> <input id="risk-equity-vol" data-role="equityVol" data-default="16" type="range" min="8" max="30" step="1" value="16"> </div> <div class="demo-field"> <label for="risk-bond-vol"><span>Bond volatility (%)</span><output data-for="bondVol">6</output></label> <input id="risk-bond-vol" data-role="bondVol" data-default="6" type="range" min="2" max="12" step="0.5" value="6"> </div> <div class="demo-field"> <label for="risk-corr"><span>Correlation</span><output data-for="corr">0.20</output></label> <input id="risk-corr" data-role="corr" data-default="0.2" type="range" min="-1" max="1" step="0.05" value="0.2"> </div> </div> <div class="demo-output"> <div class="demo-stats"> <div class="demo-stat"><span>Portfolio volatility</span><strong data-out="vol">—</strong></div> <div class="demo-stat"><span>Equity risk contribution</span><strong data-out="equityShare">—</strong></div> <div class="demo-stat"><span>Bond risk contribution</span><strong data-out="bondShare">—</strong></div> </div> <div class="demo-chart"> <p class="demo-chart-label">Risk contribution split</p> <div class="demo-riskbar" data-chart="risk"> <span data-risk="equity"></span><span data-risk="bond"></span> </div> <div class="demo-legend"><i class="is-accent"></i>Equity<i class="is-gold"></i>Bonds</div> <p class="demo-action" data-out="insight"></p> </div> </div> </div>         <p class="demo-footnote">The numbers are teaching assumptions that show relationships, not forecasts or investment advice.</p> </section><script type="module" src="/_astro/ArticleDemo.astro_astro_type_script_index_0_lang.Bmsl2eJv.js"></script> <p class="notice"> This article has passed the current publication gate. Factual, calculation and translation revisions update both language versions together. </p> <section class="article-cite" aria-labelledby="cite-heading"> <h2 id="cite-heading">Cite this article</h2> <p>For non-commercial citation, credit the author, title, site and link. Third-party sources remain under their own licences.</p> <code data-cite-text>Asset Allocation and Risk Budgeting. 51invest, 2026-11-23. https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/</code> <div class="cite-actions"> <button type="button" data-copy-cite>Copy citation</button> <span data-cite-status role="status" aria-live="polite"></span> </div> </section> <nav class="article-pager" aria-label="Previous and next in this station"> <a href="/en/learn/diversification-and-common-risk/"> <small>Previous</small> <strong>Diversification and Common Risk</strong> </a> <a class="next" href="/en/learn/position-sizing-and-rebalancing/"> <small>Next</small> <strong>Position Sizing and Rebalancing</strong> </a> </nav> <p> <a class="button secondary" href="/en/"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class> <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>                </svg>Back to station </a> </p> </div> <aside class="article-aside" aria-label="Article information"> <section class="aside-card article-toc-aside"> <h2>Contents</h2> <ol> <li><a href="#section-1">Problem and output</a></li><li><a href="#section-2">Inputs and data requirements</a></li><li><a href="#section-3">Assumptions</a></li><li><a href="#section-4">Steps</a></li><li><a href="#section-5">Interpreting the result</a></li><li><a href="#section-6">Failure conditions</a></li><li><a href="#section-7">Verification</a></li><li><a href="#section-8">Reproduction</a></li><li><a href="#section-9">Reading and review</a></li><li><a href="#section-10">Figure</a></li><li><a href="#section-11">Reading checklist</a></li><li><a href="#section-12">Further check</a></li><li><a href="#section-14">Boundary case: when correlation rises, the risk budget breaks</a></li><li><a href="#section-15">Related</a></li><li><a href="#section-16">Figures in plain language</a></li><li><a href="#section-17">Exercises</a></li><li><a href="#section-18">Archival and documentary photographs</a></li><li><a href="#section-19">Source-to-claim map</a></li><li><a href="#section-20">Sources</a></li> </ol> </section> <section class="aside-card"> <h2>Learning objectives</h2> <ul> <li>Compute portfolio volatility, marginal risk contribution and weights for a two-asset case, and say when weights and risk contributions diverge</li><li>Show how correlation and estimation error can magnify or hide concentration once a risk budget is set</li> </ul> </section> <section class="aside-card"> <h2>Required prerequisites</h2> <ul> <li> <a href="/en/learn/diversification-and-common-risk/">INV-017 · Diversification and Common Risk</a> </li> </ul> </section> <section class="aside-card"> <h2>Recommended reading</h2> <ul> <li> <a href="/en/learn/diversification-and-common-risk/">INV-017 · Diversification and Common Risk</a> </li><li> <a href="/en/learn/position-sizing-and-rebalancing/">INV-019 · Position Sizing and Rebalancing</a> </li><li> <a href="https://finance.51invest.com/en/learn/risk-premium/">FIN-013 · Risk Premium</a> </li><li> <a href="https://economics.51invest.com/research/en/learn/covariance-and-correlation/">RES-010 · Covariance and Correlation</a> </li> </ul> </section> <section class="aside-card"> <h2>AI review record</h2> <p class="muted"> There is no human sign-off; these states come from the AI-only editorial review. </p> <ul> <li> Facts and calculations : AI review passed </li><li> Subject : AI review passed </li><li> English : AI review passed </li><li> Page : AI review passed </li> </ul> <p class="muted"> Review date: 2026-11-26 </p> </section> <section class="aside-card"> <h2>Sources</h2> <div class="source"> <a href="https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm" rel="noopener noreferrer" target="_blank">Beginners&#39; Guide to Asset Allocation, Diversification, and Rebalancing</a> <p>U.S. Securities and Exchange Commission · U.S. Securities and Exchange Commission</p> <p>Accessed: 2026-10-30 · License: U.S. public information; copying and further distribution allowed</p> <p>Supports: The guide explains that asset allocation divides a portfolio among asset categories such as stocks, bonds and cash and depends on time horizon and risk tolerance; rebalancing brings the portfolio back to its original mix and requires attention to transaction fees and tax consequences.</p> </div><div class="source"> <a href="https://openstax.org/books/principles-finance/pages/15-2-risk-and-return-to-multiple-assets" rel="noopener noreferrer" target="_blank">Principles of Finance, 15.2 Risk and Return to Multiple Assets</a> <p>Julie Dahlquist; Rainford Knight · OpenStax, Rice University</p> <p>Accessed: 2026-10-30 · License: CC BY-NC-SA 4.0</p> <p>Supports: The section explains that diversification reduces firm-specific risk but not systematic risk; portfolio volatility is not a simple average of asset volatilities but depends on volatilities and correlations, with lower correlation producing greater diversification.</p> </div><div class="source"> <a href="https://arxiv.org/abs/2302.01196" rel="noopener noreferrer" target="_blank">Risk Budgeting Portfolios from Simulations</a> <p>Bernardo Freitas Paulo da Costa; Silvana M. Pesenti; Rodrigo S. Targino · arXiv</p> <p>Accessed: 2026-10-30 · License: CC BY-SA 4.0</p> <p>Supports: The abstract defines risk budgeting as a portfolio strategy in which each asset contributes a prespecified amount to the aggregate risk of the portfolio and estimates risk budgeting portfolios from simulated returns.</p> </div><div class="source"> <a href="https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important" rel="noopener noreferrer" target="_blank">Principles of Economics 3e, 1.1 What Is Economics, and Why Is It Important?</a> <p>Steven A. Greenlaw; David Shapiro; Daniel MacDonald · OpenStax</p> <p>Accessed: 2026-11-25 · License: CC BY-NC-SA 4.0</p> <p>Supports: Used to check the public definition or institutional background for “asset allocation” and “risk budgeting”; all worked numbers remain teaching assumptions.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/IQ.CPA.IRAI.XQ" rel="noopener noreferrer" target="_blank">IDA resource allocation index (1=low to 6=high) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “IDA resource allocation index (1=low to 6=high)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/5.1.15_MOZ.TOTA.AID.USAID" rel="noopener noreferrer" target="_blank">International aid disbursed to total education, USAID to Mozambique (USD million) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “International aid disbursed to total education, USAID to Mozambique (USD million)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/5.1.16_ETH.TOTA.AID.USAID" rel="noopener noreferrer" target="_blank">International aid disbursed to total education, USAID to Ethiopia (USD million) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “International aid disbursed to total education, USAID to Ethiopia (USD million)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/5.1.17_ETH.TOTA.AID.WFP" rel="noopener noreferrer" target="_blank">International aid disbursed to total education, WFP to Ethiopia (USD million) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “International aid disbursed to total education, WFP to Ethiopia (USD million)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div> </section> <section class="aside-card"> <h2>Background entries</h2> <p class="muted"> These links help further reading only; they do not replace the evidence above. Specific figures and judgements still rest on the sources listed above. </p> <div class="source"> <a href="https://www.investor.gov/" rel="noopener noreferrer" target="_blank">Investor.gov</a> <p>U.S. Securities and Exchange Commission · Investor.gov</p> <p>Accessed: 2026-11-25 · License: U.S. government work</p> </div><div class="source"> <a href="https://www.cfainstitute.org/en/membership/professional-development/refresher-readings" rel="noopener noreferrer" target="_blank">Refresher readings</a> <p>CFA Institute · CFA Institute</p> <p>Accessed: 2026-11-25 · License: CFA Institute terms</p> </div> </section> </aside> </div> </article><script type="module">var e=document.querySelector(`[data-reading-progress] span`),t=document.querySelector(`article`);if(e&&t){let n=()=>{let n=t.offsetTop,r=t.offsetHeight-window.innerHeight,i=r>0?(window.scrollY-n)/r:0;e.style.width=`${Math.min(1,Math.max(0,i))*100}%`};window.addEventListener(`scroll`,n,{passive:!0}),window.addEventListener(`resize`,n),n()}var n=document.querySelector(`[data-copy-cite]`),r=document.querySelector(`[data-cite-text]`),i=document.querySelector(`[data-cite-status]`);n?.addEventListener(`click`,async()=>{if(!r)return;let e=r.textContent?.trim()??``;try{await navigator.clipboard.writeText(e),i&&(i.textContent=document.documentElement.lang===`en`?`Copied`:`已复制`)}catch{i&&(i.textContent=document.documentElement.lang===`en`?`Copy failed; select the text manually.`:`复制失败，请手动选择文字。`)}window.setTimeout(()=>{i&&(i.textContent=``)},2500)});</script>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div class="footer-brand"> <span class="footer-mascot"><img src="/_astro/neutral-96.C_O3EMQo.webp" srcset="/_astro/neutral-96.C_O3EMQo.webp 96w, /_astro/neutral-192.DqZtmO9K.webp 192w" sizes="28px" width="28" height="28" alt class="mascot" loading="lazy" decoding="async"></span> <div> <strong>51Invest</strong> <p class="footer-note">A free, non-commercial knowledge site. Sources and definitions are stated; nothing here is investment advice. Review is AI-only and never presented as human sign-off or external peer review.</p> </div> </div> <nav class="footer-links" aria-label="Footer links"> <a href="https://51invest.com/en/">Home</a><a href="https://51invest.com/en/contents/">Content map</a><a href="https://51invest.com/en/topics/">Topics</a><a href="https://51invest.com/en/glossary/">Glossary</a><a href="https://51invest.com/en/search/">Search</a><a href="https://charts.51invest.com/en/">Charts</a><a href="https://curriculum.51invest.com/en/">Curriculum</a><a href="https://ai.51invest.com/en/">AI tools</a><a href="https://51invest.com/en/image-credits/">Image credits</a><a href="https://51invest.com/en/about/">About</a><a href="https://51invest.com/en/method/">Method</a><a href="https://51invest.com/en/corrections/">Corrections</a><a href="https://51invest.com/en/privacy/">Privacy</a><a href="https://nav.51invest.com/">Directory</a> </nav> </div> </footer> <nav class="core-mobile-nav" aria-label="Quick navigation"> <a class="core-mobile-link" href="https://51invest.com/en/" aria-label="Home" title="Home"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>    <path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path>             </svg> <span>Home</span> </a><a class="core-mobile-link" href="https://economics.51invest.com/en/" aria-label="Economics" title="Economics"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>Economics</span> </a><a class="core-mobile-link" href="https://curriculum.51invest.com/en/" aria-label="Curriculum" title="Curriculum"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>               </svg> <span>Curriculum</span> </a><a class="core-mobile-link" href="https://charts.51invest.com/en/" aria-label="Charts" title="Charts"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>Charts</span> </a><a class="core-mobile-link" href="https://ai.51invest.com/en/" aria-label="AI Tools" title="AI Tools"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>                <path d="M9 3h6"></path><path d="M10 3v5L5 17a3 3 0 0 0 2.6 4h8.8a3 3 0 0 0 2.6-4L14 8V3"></path><path d="M7 15h10"></path> </svg> <span>AI Tools</span> </a> </nav><script type="module">var e=document.documentElement,t=[`auto`,`light`,`dark`],n=matchMedia(`(prefers-color-scheme: dark)`),r=()=>{let t=e.dataset.themeMode;return t===`light`||t===`dark`?t:`auto`},i=()=>{let e=location.hostname.toLowerCase();return e===`51invest.com`||e.endsWith(`.51invest.com`)?`; Domain=.51invest.com`:``},a=e=>{try{localStorage.setItem(`51invest-theme`,e)}catch{}try{let t=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-theme=${e}; Path=/; Max-Age=31536000; SameSite=Lax${i()}${t}`}catch{}},o=e=>{document.querySelectorAll(`[data-theme-toggle]`).forEach(t=>{let n=t.dataset[`label${e[0].toUpperCase()}${e.slice(1)}`];n&&(t.setAttribute(`aria-label`,n),t.setAttribute(`title`,n))})},s=t=>{e.dataset.themeMode=t,e.dataset.theme=t===`auto`?n.matches?`dark`:`light`:t,a(t),o(t)};o(r()),document.querySelectorAll(`[data-theme-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{s(t[(t.indexOf(r())+1)%t.length])})}),n.addEventListener(`change`,()=>{r()===`auto`&&(e.dataset.theme=n.matches?`dark`:`light`)}),document.querySelectorAll(`[data-language-link]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.languageLink;if(t===`zh`||t===`en`){try{localStorage.setItem(`51invest-language`,JSON.stringify(t))}catch{}try{let e=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-language=${t}; Path=/; Max-Age=31536000; SameSite=Lax${i()}${e}`}catch{}}})});</script> </body> </html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en" data-theme="light" data-theme-mode="auto"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Interpreting Backtest Results · 51Invest</title><meta name="description" content="Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="https://invest.51invest.com/en/learn/interpreting-backtest-results/"><link rel="alternate" hreflang="zh-CN" href="https://invest.51invest.com/learn/interpreting-backtest-results/" />
+    <link rel="alternate" hreflang="en" href="https://invest.51invest.com/en/learn/interpreting-backtest-results/" />
+    <link rel="alternate" hreflang="x-default" href="https://invest.51invest.com/learn/interpreting-backtest-results/" /><link rel="alternate" type="application/rss+xml" title="51Invest RSS" href="https://51invest.com/en/rss.xml"><meta property="og:site_name" content="51invest"><meta property="og:type" content="article"><meta property="og:title" content="Interpreting Backtest Results · 51Invest"><meta property="og:description" content="Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return."><meta property="og:url" content="https://invest.51invest.com/en/learn/interpreting-backtest-results/"><meta property="og:image" content="https://51invest.com/_astro/invest.BvA4ePpS.png"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Interpreting Backtest Results · 51Invest"><meta name="twitter:description" content="Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return."><meta name="twitter:image" content="https://51invest.com/_astro/invest.BvA4ePpS.png"><meta property="article:published_time" content="2026-11-23"><meta property="article:modified_time" content="2026-12-21"><meta property="article:section" content="Method"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Interpreting Backtest Results","description":"Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return.","inLanguage":"en","mainEntityOfPage":"https://invest.51invest.com/en/learn/interpreting-backtest-results/","datePublished":"2026-11-23","dateModified":"2026-12-21","articleSection":"Method","author":{"@type":"Organization","name":"51invest AI 编辑部","url":"https://51invest.com/"},"publisher":{"@type":"Organization","name":"51invest","url":"https://51invest.com/","logo":{"@type":"ImageObject","url":"https://51invest.com/_astro/neutral-256.BHYlj1ou.png"}},"image":["https://51invest.com/_astro/neutral-256.BHYlj1ou.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://51invest.com/en/"},{"@type":"ListItem","position":2,"name":"Investing","item":"https://invest.51invest.com/en/"},{"@type":"ListItem","position":3,"name":"Interpreting Backtest Results","item":"https://invest.51invest.com/en/learn/interpreting-backtest-results/"}]}]}</script><link rel="icon" type="image/png" href="/_astro/neutral-128.BcBM7PSp.png"><script>
+  (() => {
+    const root = document.documentElement;
+    const readCookie = key => {
+      try {
+        return document.cookie.split('; ').find(value => value.startsWith(`51invest-${key}=`))?.split('=').slice(1).join('=') ?? null;
+      } catch {
+        return null;
+      }
+    };
+    const readLocal = key => {
+      try {
+        return localStorage.getItem(`51invest-${key}`);
+      } catch {
+        return null;
+      }
+    };
+    const storedTheme = readCookie('theme') || readLocal('theme');
+    const mode = ['light', 'dark', 'auto'].includes(storedTheme) ? storedTheme : 'auto';
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      root.dataset.theme = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      root.dataset.themeMode = mode;
+    };
+    apply();
+    media.addEventListener('change', () => {
+      if (root.dataset.themeMode === 'auto') apply();
+    });
+    // Cross-subdomain language preference: on a site root, honour the shared
+    // English preference once; explicit /en/ links and the language switch keep working.
+    try {
+      const storedLanguage = readCookie('language');
+      if (storedLanguage === 'en' && location.pathname === '/' && !location.search.includes('noredirect')) {
+        location.replace(`/en/${location.search}${location.hash}`);
+      }
+    } catch {
+      /* Navigation must never fail because storage is unavailable. */
+    }
+  })();
+</script><script>
+      (() => {
+        const host = location.hostname;
+        if (host === 'www.51invest.com' || (host === '51invest.com' && location.protocol === 'http:')) {
+          location.replace(`https://51invest.com/${location.pathname}${location.search}${location.hash}`);
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.wLBjlFPc.css"></head> <body>  <a class="skip-link" href="#main">Skip to content</a> <header class="site-header"> <div class="container core-header-inner"> <a class="brand" href="/en/" aria-label="Investing · 51Invest"> <span class="brand-mascot"><img src="/_astro/neutral-96.C_O3EMQo.webp" srcset="/_astro/neutral-96.C_O3EMQo.webp 96w, /_astro/neutral-192.DqZtmO9K.webp 192w" sizes="34px" width="34" height="34" alt class="mascot" loading="eager" fetchpriority="high" decoding="async"></span> <span class="brand-copy"> <span class="brand-name">Investing</span> <span class="brand-caption">51INVEST</span> </span> </a> <nav class="core-desktop-nav" aria-label="Site navigation"> <a class="core-nav-link" href="https://51invest.com/en/"> Home </a><a class="core-nav-link" href="https://economics.51invest.com/en/"> Economics </a><a class="core-nav-link" href="https://finance.51invest.com/en/"> Finance </a><a class="core-nav-link active" href="/en/" aria-current="page"> Invest </a><a class="core-nav-link" href="https://history.51invest.com/en/"> History </a><a class="core-nav-link" href="https://curriculum.51invest.com/en/"> Curriculum </a><a class="core-nav-link" href="https://charts.51invest.com/en/"> Charts </a><a class="core-nav-link" href="https://ai.51invest.com/en/"> AI Tools </a><a class="core-nav-link" href="https://nav.51invest.com/"> Nav </a> </nav> <div class="core-header-tools"> <a class="icon-button" href="/learn/interpreting-backtest-results/" hreflang="zh-CN" lang="zh-CN" data-language-link="zh" aria-label="切换到中文" title="切换到中文"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>     <path d="M4 5h10"></path><path d="M9 3v2"></path><path d="M6 5c0 5 3 8 8 9"></path><path d="M12 11c-1 4-4 7-8 8"></path><path d="m14 20 4-10 4 10"></path><path d="M15.5 17h5"></path>            </svg> <span>中文</span> </a> <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="Change theme" title="Change theme" data-label-auto="Theme: auto" data-label-light="Theme: light" data-label-dark="Theme: dark"> <span class="theme-icon" data-theme-icon="auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>        <circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5v17"></path><path d="M12 7a5 5 0 0 1 0 10" fill="currentColor" stroke="none"></path>         </svg></span> <span class="theme-icon" data-theme-icon="light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>       <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>          </svg></span> <span class="theme-icon" data-theme-icon="dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>           </svg></span> <span class="theme-text" data-theme-text="auto">Auto</span> <span class="theme-text" data-theme-text="light">Light</span> <span class="theme-text" data-theme-text="dark">Dark</span> </button> </div> </div> </header> <main id="main" class="site-main" data-pagefind-body>  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div> <div class="container"> <nav class="breadcrumbs" aria-label="Breadcrumb"> <a href="https://51invest.com/en/" data-main-home>Home</a> <span class="sep">/</span> <a href="/en/">Investing</a> <span class="sep">/</span> <span aria-current="page">Interpreting Backtest Results</span> </nav> </div> <article> <header class="article-header"> <div class="container"> <span class="article-type">Method</span> <h1 class="article-title">Interpreting Backtest Results</h1> <p class="article-summary">Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return.</p>  <div class="meta-grid"> <div class="meta-item"><span>Module</span><strong>INV-M08 · 量化与因子</strong></div> <div class="meta-item"><span>Level</span><strong>Systematic</strong></div> <div class="meta-item"><span>Read</span><strong>13 min · 18 sections</strong></div> </div> <p class="demo-jump"> <a href="#demo-check"> This article has an interactive demo <span aria-hidden="true">↓</span> </a> </p> </div> </header> <div class="container article-layout"> <div class="article-body"> <div class="article-toc-mobile"> <details> <summary>Contents · 18 sections</summary> <ol> <li><a href="#section-1">Problem and output</a></li><li><a href="#section-2">Inputs and data requirements</a></li><li><a href="#section-3">Assumptions</a></li><li><a href="#section-4">Steps</a></li><li><a href="#section-5">Figure</a></li><li><a href="#section-6">Interpreting the result</a></li><li><a href="#section-7">Failure conditions</a></li><li><a href="#section-8">Verification</a></li><li><a href="#section-9">Reproduction</a></li><li><a href="#section-10">Reading checklist</a></li><li><a href="#section-12">Boundary case: Sixty months and twenty parameter sets: how much of the in-sample Sharpe is real?</a></li><li><a href="#section-13">Related</a></li><li><a href="#section-14">Reading and review</a></li><li><a href="#section-15">Figures in plain language</a></li><li><a href="#section-16">Exercises</a></li><li><a href="#section-17">Archival and documentary photographs</a></li><li><a href="#section-18">Source-to-claim map</a></li><li><a href="#section-19">Sources</a></li> </ol> </details> </div> <h2 id="section-1">Problem and output</h2>
+<p>A backtest applies a fixed rule to historical data and reports returns, drawdowns, turnover and statistics. The question is how much of the record comes from the rule, how much from sample selection, cost assumptions and luck, and whether it merits an out-of-sample test rather than being treated as a return promise.</p>
+<h2 id="section-2">Inputs and data requirements</h2>
+<p>Use a point-in-time universe, adjusted prices, dividends, and delisting and suspension records. Register the rule, parameter grid and number of trials before looking at results. Charge costs on traded value and turnover, and match the benchmark by period, currency and exposure. The example is a hypothetical 60-month series of gross monthly returns: mean 0.90%, standard deviation 3.20%, risk-free rate 0.20% per month, one-way cost 0.10% per month, and 20 parameter trials.</p>
+<h2 id="section-3">Assumptions</h2>
+<p>Returns are adjusted; the strategy rebalances monthly; the raw series is gross of costs; only the best of 20 trials is reported; the regime is unchanged; the benchmark has similar exposure. All numbers are teaching assumptions, not a strategy recommendation.</p>
+<p>The Sharpe convention follows OpenStax: an average return without risk is meaningless, the Sharpe ratio is the portfolio risk premium divided by the standard deviation of returns, and both Sharpe and Treynor are relative measures that need a benchmark or peer comparison [3].</p>
+<h2 id="section-4">Steps</h2>
+<ol>
+<li>Fix the rule, sample, costs and benchmark before computing anything.</li>
+<li>Test the mean: <code>t = 0.90/(3.20/√60) = 2.18</code>.</li>
+<li>Annualized Sharpe: <code>(0.90-0.20)/3.20×√12 = 0.76</code>.</li>
+<li>Charge 0.10% per month: mean 0.80%, <code>t = 1.94</code>.</li>
+<li>Apply a simple multiple-testing correction for 20 trials: the two-sided 5% threshold is about 3.02, so 2.18 fails.</li>
+<li>Split the sample: the first 36 months have mean 0.70%, standard deviation 3.00% and t=1.40; the last 24 months have mean 1.20%, standard deviation 3.50% and t=1.68. Neither half is significant.</li>
+<li>Compare with the benchmark and factor exposures to see whether the return is just market, size or industry beta. If changing the start date changes the conclusion, call the result fragile.</li>
+</ol>
+<p>Presenting only the best of 20 trials is the textbook case of backtest overfitting and selection bias: Bailey and López de Prado explain in the Journal of Portfolio Management that a backtest optimizer searches for the parameter set with the best historical record, that reporting only positive results with an uncontrolled number of trials produces overly optimistic performance expectations, and that the Deflated Sharpe Ratio corrects for multiple-testing selection bias and non-normal returns [2].</p>
+<h2 id="section-5">Figure</h2>
+<figure>
+  <svg role="img" aria-labelledby="fig-inv-016-chain-title fig-inv-016-chain-desc" viewBox="0 0 560 310" width="100%">
+    <title id="fig-inv-016-chain-title">INV-016: three-stage chain</title>
+    <desc id="fig-inv-016-chain-desc">Fix the rules: Sample, costs and benchmark; Multiple testing: The hurdle after 20 trials; Out of sample: Sub-periods and different starts</desc>
+    <rect x="0.5" y="0.5" width="559" height="309" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+    <rect x="24" y="16" width="512" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <rect x="24" y="16" width="5" height="86" rx="2.5" fill="var(--accent)"/>
+    <text x="44" y="35" font-size="9.5" letter-spacing="1.1" fill="var(--accent)" font-family="inherit">START</text>
+    <text x="44" y="56" font-size="13" font-weight="650" fill="var(--text)" font-family="inherit">Fix the rules</text>
+    <text x="44" y="76" font-size="10.5" fill="var(--secondary)" font-family="inherit">Sample, costs and benchmark</text>
+    <line x1="280" y1="102" x2="280" y2="108" stroke="var(--border)" stroke-width="1.5"/>
+    <path d="M276 106 L280 110 L284 106" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="24" y="112" width="512" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <rect x="24" y="112" width="5" height="86" rx="2.5" fill="var(--accent)"/>
+    <text x="44" y="131" font-size="9.5" letter-spacing="1.1" fill="var(--accent)" font-family="inherit">MECHANISM</text>
+    <text x="44" y="152" font-size="13" font-weight="650" fill="var(--text)" font-family="inherit">Multiple testing</text>
+    <text x="44" y="172" font-size="10.5" fill="var(--secondary)" font-family="inherit">The hurdle after 20 trials</text>
+    <line x1="280" y1="198" x2="280" y2="204" stroke="var(--border)" stroke-width="1.5"/>
+    <path d="M276 202 L280 206 L284 202" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="24" y="208" width="512" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <rect x="24" y="208" width="5" height="86" rx="2.5" fill="var(--accent)"/>
+    <text x="44" y="227" font-size="9.5" letter-spacing="1.1" fill="var(--accent)" font-family="inherit">CHECK</text>
+    <text x="44" y="248" font-size="13" font-weight="650" fill="var(--text)" font-family="inherit">Out of sample</text>
+    <text x="44" y="268" font-size="10.5" fill="var(--secondary)" font-family="inherit">Sub-periods and different starts</text>
+  </svg>
+  <figcaption>Figure 1: a three-stage chain in INV-016 — Fix the rules → Multiple testing → Out of sample. The three stages form a judgment chain, not the only path; labels come from the article text and carry no statistics. The sample is the article argument and units are marked in the text.</figcaption>
+</figure>
+
+<h2 id="section-6">Interpreting the result</h2>
+<p>0.90% a month is 10.8% simple annualized and about 11.35% compounded. After costs, 0.80% a month is about 10.03% compounded. The numbers look respectable, but t=2.18 is unremarkable after 20 trials, falls below 2 after costs, and is lower in both halves. Statistical significance is an in-sample signal-to-noise ratio; economic significance asks whether the return survives fees, capacity and risk; implementability asks about borrow, liquidity and trading constraints. A backtest generates a hypothesis, not proof of future returns: it narrows the candidate list but provides no confidence guarantee.</p>
+<p>There is also a methodological reason a backtest can only raise a hypothesis: Bailey et al. report in the Journal of Computational Finance that standard anti-overfitting techniques such as hold-out tend to be unreliable in investment backtesting, and propose combinatorially symmetric cross-validation (CSCV) to estimate the probability of backtest overfitting (PBO) [1].</p>
+<h2 id="section-7">Failure conditions</h2>
+<ul>
+<li>look-ahead, survivorship or restated data</li>
+<li>changing parameters, breakpoints or the sample after seeing results</li>
+<li>reporting only the best trial and hiding failures</li>
+<li>ignoring costs, market impact, turnover and capacity</li>
+<li>a sample that is too short or spans a regime change</li>
+<li>a mismatched benchmark or exposure</li>
+<li>explaining returns with contemporaneous characteristics</li>
+</ul>
+<h2 id="section-8">Verification</h2>
+<p>Run out-of-sample and walk-forward tests; vary parameters, groupings and weights; charge costs, turnover and capacity limits; compare factor exposures and benchmarks; report every trial, including failures; replicate with an independent data source.</p>
+<h2 id="section-9">Reproduction</h2>
+<p><code>t = mean/(sd/√n)</code>; <code>annualized Sharpe = (mean - risk-free rate)/sd × √12</code>; multiple-testing threshold <code>z = Φ⁻¹(1-0.05/(2×20)) ≈ 3.02</code>. Example: <code>2.18 = 0.90/(3.20/√60)</code>; <code>0.76 = 0.70/3.20 × 3.464</code>. Record the data version, universe, rebalancing dates, costs and number of trials.</p>
+<h2 id="section-10">Reading checklist</h2>
+<p>A final check is the cost of the strategy in the real account: spreads, borrow, taxes and capital calls. A backtest that ignores them is a hypothesis about gross returns, not a plan for net returns.</p>
+<h3 id="section-11">Decision sheet: backtest, overfitting and multiple testing on one table</h3>
+<p>This portfolio sheet starts with constraints, not views. For “Interpreting Backtest Results”, ask what the liabilities, horizon, tax base and tradable universe are, and in which account and horizon “backtest” and “overfitting” are compared. This is a method article: write the inputs, steps and failure conditions in full.</p>
+<p>First, the scope of backtest: total return or price return, before or after tax, local currency or foreign currency? “treating correlation as causation” usually puts returns from different accounts and horizons into one table. Align currency, fees and rebalancing frequency before ranking.</p>
+<p>Next, the relationship between overfitting and multiple testing: how much risk budget, correlation, liquidity and trading cost change, and which portfolio line absorbs the effect. If a link is only an assumption, mark it; do not present it as a realised fact.</p>
+<p>INV-016: Then, the worked example: copy the currency, fees, rebalancing frequency and original values into one table and recompute, then change one parameter to see whether the result flips. If the result holds only under one assumption, put that assumption in the header; a conclusion that flips with the assumption is a scenario, not an allocation rule.</p>
+<p>INV-016: Finally, the refutation: if correlation rises, liquidity falls or after-tax return is eaten by fees, does the advantage of backtest survive? Write the switch condition into the sheet, so you know when to trim, switch or do nothing.</p>
+<p>INV-016: Bring liabilities and horizon back. Long liabilities with short-duration assets, or floating liabilities with fixed income, can make an “average return” fail at the wrong moment. The sheet needs a cash-flow maturity ladder, not only expected return and volatility.</p>
+<p>INV-016: If only one line can survive, keep the rebalancing rule for multiple testing: which signal triggers, how often to check, and the trading-cost cap. Compress the rest, but not this line; it decides whether the allocation can be executed consistently.</p>
+<p>INV-016: This sheet is not a one-off exercise. Whenever a new number appears, return to the backtest or multiple testing cell and ask whether it changes the scope, the mechanism or the boundary; if it changes only the narrative and not an observable result, keep it out of the conclusion.</p>
+<p>INV-016: When archiving the sheet for “Interpreting Backtest Results”, write the backtest and multiple testing headers in full, with one line each for date, data version and source link; when new data arrives, check the table item by item to see which cell changes first and which sentence is deleted first. Without that line, review becomes retelling; with it, the next judgment has a starting point.</p>
+<p>INV-016: How to use the source: see the full citation at the end of the article. It supports the method or scope, not an investment recommendation. Cite author, title, year and access date in full, and do not treat a historical example as future return.</p>
+<h2 id="section-12">Boundary case: Sixty months and twenty parameter sets: how much of the in-sample Sharpe is real?</h2>
+<p>Monthly excess return has a mean of 0.70% and a standard deviation of 3.20% over 60 months, giving a Sharpe of about 0.70 ÷ 3.20 × √60 = 1.69. After a one-way cost of 0.10%, the mean is 0.60% and the Sharpe about 1.45. If twenty parameter sets were tried, a rough independent-test calculation raises the expected maximum in-sample Sharpe. If out-of-sample data cover only 12 months, the standard error is about 1 ÷ √12 = 0.29, so a 1.45 Sharpe is not stable.</p>
+<p>The conclusion reverses when costs are low, capacity is large and out-of-sample results agree: with low turnover and a 0.02% cost, net Sharpe is close to gross; only continued out-of-sample performance makes the strategy investable. The boundary is that a backtest is a historical fit, not future return. Multiple trials, costs and out-of-sample evidence are three separate gates.</p>
+<p>All numbers are teaching assumptions, not strategy performance.</p>
+<p>A backtest should also report trading frequency, capacity and extreme months. A high Sharpe may come from a few months or from a microcap strategy that cannot absorb capital; without drawdown, turnover and capacity, readers cannot judge replicability. Showing distribution and path together is more informative than one annualised number.</p>
+<h2 id="section-13">Related</h2>
+<ul>
+<li>Required prerequisite: Economic Interpretation of Factor Strategies (INV-015).</li>
+<li>Related reading: Economic Interpretation of Factor Strategies (INV-015), Diversification and Common Risk (INV-017), Hypothesis Testing and Practical Significance (RES-012), Introduction to Linear Regression (RES-013).</li>
+<li>Background entry points: [5][6]; for finding official data and rules on the topic, not a substitute for evidence in the body.</li>
+</ul>
+<h2 id="section-14">Reading and review</h2>
+<p>A backtest first needs the question “how many choices were made inside the sample?” Parameters, universe, entry rules and stop thresholds were all tried, so the final curve is a survivor of multiple testing. Read it through out-of-sample performance, net return after turnover and cost, capacity and drawdown tolerance. If it works only in certain years, identify the market structure of those years rather than treating it as a permanent law. Backtesting generates hypotheses; it does not prove the future. Public references for the institutional definitions are cited [4]; all worked numbers are teaching assumptions.</p>
+<h2 id="section-15">Figures in plain language</h2>
+<p>The three figures below check the mechanism, boundary and comparison in this article; labels come from its own sections, not new data.</p>
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-chain-title fig-batch-chain-desc" viewBox="0 0 340 304" width="100%">
+    <title id="fig-batch-chain-title">Interpreting Backtest Results: mechanism chain</title>
+    <desc id="fig-batch-chain-desc">Interpreting Backtest Results — three-step structure: problem, mechanism, judgment. Labels come from the article's sections, not new data.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Interpreting Backtest Results: mechanism chain</text>
+    <text x="14" y="38" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Labels come from the article's sections; all three steps matter.</text>
+    <line x1="14" y1="46" x2="326" y2="46" stroke="var(--border)" stroke-width="1"/>
+    <g>
+      <rect x="14" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="22" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Problem</text>
+      <text x="22" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Use a hypothetica</text>
+      <text x="22" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">l 60-month…</text>
+      <text x="22" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Use a hypothetic</text>
+      <text x="22" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">al 60-month</text>
+      <text x="22" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">backtest to</text>
+      <text x="22" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">separate statist</text>
+      <text x="22" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">ical significanc…</text>
+    </g>
+      <g>
+      <rect x="123" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="131" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Reproduction</text>
+      <text x="131" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Reproduction: t</text>
+      <text x="131" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">= mean/(sd/√n)…</text>
+      <text x="131" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Reproduction: t</text>
+      <text x="131" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">= mean/(sd/√n);</text>
+      <text x="131" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">annualized</text>
+      <text x="131" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Sharpe = (mean</text>
+      <text x="131" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">- risk-free…</text>
+    </g>
+      <g>
+      <rect x="232" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="240" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Inputs and data requirements</text>
+      <text x="240" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Use a point-in-ti</text>
+      <text x="240" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">me universe…</text>
+      <text x="240" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Use a point-in-t</text>
+      <text x="240" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">ime universe,</text>
+      <text x="240" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">adjusted prices,</text>
+      <text x="240" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start"> dividends, and</text>
+      <text x="240" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">delisting and…</text>
+    </g>
+    <line x1="108" y1="144" x2="123" y2="144" stroke="var(--border)" stroke-width="1.1"/>
+    <path d="M120 140 L125 144 L120 148" fill="none" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="217" y1="144" x2="232" y2="144" stroke="var(--border)" stroke-width="1.1"/>
+    <path d="M229 140 L234 144 L229 148" fill="none" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="14" y1="250" x2="326" y2="250" stroke="var(--border)" stroke-width="1"/>
+    <text x="14" y="266" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Reading order: test the problem, then the mechanism, then whether the judgment overreaches.</text>
+    <text x="14" y="280" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">If a middle step lacks evidence, later conclusions are hypotheses, not facts.</text>
+    <text x="14" y="294" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Structural illustration, not a new data chart; sample is the article's own argument.</text>
+  </svg>
+  <figcaption>Figure 2: Interpreting Backtest Results — mechanism chain: problem, mechanism, judgment. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-boundary-title fig-batch-boundary-desc" viewBox="0 0 340 244" width="100%">
+    <title id="fig-batch-boundary-title">Interpreting Backtest Results: boundary</title>
+    <desc id="fig-batch-boundary-desc">Separates conditions where the claim holds from those where it fails; a local example is not universal.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Interpreting Backtest Results: when does it hold?</text>
+    <line x1="14" y1="34" x2="326" y2="34" stroke="var(--border)" stroke-width="1"/>
+    <rect x="14" y="44" width="312" height="38" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="170" y="62" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="middle">Check the conditions before the conclusion</text>
+    <text x="170" y="75" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="middle">If conditions, definitions or samples change, recompute the conclusion</text>
+    <line x1="170" y1="82" x2="90" y2="104" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="170" y1="82" x2="250" y2="104" stroke="var(--border)" stroke-width="1.1"/>
+    <rect x="14" y="104" width="148" height="100" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="24" y="122" font-size="8.6" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Holds</text>
+    <text x="24" y="138" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">look-ahead, survivorship or</text>
+      <text x="24" y="154" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">restated data changing</text>
+      <text x="24" y="170" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">parameters, breakpoints or</text>
+      <text x="24" y="186" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">the sample after seeing…</text>
+    <rect x="178" y="104" width="148" height="100" rx="8" fill="var(--gold)" opacity="0.18" stroke="var(--border)"/>
+    <text x="188" y="122" font-size="8.6" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Fails / rewrite</text>
+    <text x="188" y="138" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">A backtest applies a fixed</text>
+      <text x="188" y="154" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">rule to historical data and</text>
+      <text x="188" y="170" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">reports returns, drawdowns,</text>
+      <text x="188" y="186" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">turnover and statistics.…</text>
+    <line x1="14" y1="216" x2="326" y2="216" stroke="var(--border)" stroke-width="1"/>
+    <text x="14" y="232" font-size="8.3" fill="var(--muted)" font-family="inherit" text-anchor="start">Boundary illustration; sample is the article's own argument; units as stated in the text.</text>
+  </svg>
+  <figcaption>Figure 3: Interpreting Backtest Results — boundary: when the claim holds, and when it fails. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-compare-title fig-batch-compare-desc" viewBox="0 0 340 252" width="100%">
+    <title id="fig-batch-compare-title">Interpreting Backtest Results: object, conditions and common mistakes</title>
+    <desc id="fig-batch-compare-desc">Three rows compare the concept, its conditions and common mistakes; comparison is not equivalence and does not replace a definition.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Interpreting Backtest Results: object, conditions and common mistakes at a glance</text>
+    <line x1="14" y1="34" x2="326" y2="34" stroke="var(--border)" stroke-width="1"/>
+    <text x="82" y="46" font-size="8.4" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">This article</text>
+    <text x="200" y="46" font-size="8.4" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Commonly confused</text>
+    <g>
+      <rect x="14" y="52" width="312" height="58" fill="transparent" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="72" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Object</text>
+      <text x="82" y="72" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Use a hypothetical</text>
+      <text x="82" y="88" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">60-month backtest to…</text>
+      <text x="200" y="72" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Adjacent concepts / common claims</text>
+    </g>
+    <g>
+      <rect x="14" y="110" width="312" height="58" fill="var(--surface-2)" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="130" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Conditions</text>
+      <text x="82" y="130" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">look-ahead, survivors</text>
+      <text x="82" y="146" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">hip or restated data…</text>
+      <text x="200" y="130" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">A backtest applies a fixed rule</text>
+      <text x="200" y="146" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">to historical data and reports…</text>
+    </g>
+    <g>
+      <rect x="14" y="168" width="312" height="58" fill="transparent" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="188" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Check</text>
+      <text x="82" y="188" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Define first, then compare; never judge</text>
+      <text x="82" y="204" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">labels only</text>
+      <text x="200" y="188" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Correlation is not causation; a local case is not universal</text>
+    </g>
+    <text x="14" y="244" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Comparison illustration; sample is the article's own argument; units as stated in the text.</text>
+  </svg>
+  <figcaption>Figure 4: Interpreting Backtest Results — comparison of object, conditions and common mistakes. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<h2 id="section-16">Exercises</h2>
+<ol>
+<li><strong>Calculation.</strong> What is the compounded annual return after a 0.10% monthly cost?</li>
+<li><strong>Judgement.</strong> Is t=2.18 from 20 trials reliable evidence?</li>
+<li><strong>Concept.</strong> How do statistical and economic significance differ?</li>
+<li>Explain the causal chain between “backtest” and “overfitting” with the article&#39;s framework, and name one observable indicator.</li>
+<li>In &quot;Interpreting Backtest Results&quot;: Change the base-case number to another value, recompute once, and explain the direction and size of the result.</li>
+<li><strong>Misreading repair.</strong> Choose one common misreading about &quot;backtest&quot; from the boundaries section, and show with a counterexample or an order-of-magnitude estimate why it fails.</li>
+<li><strong>Source comparison.</strong> Compare source [1], The Probability of Backtest Overfitting, with source [2] on the same event: how do their definitions, periods or emphases differ, and which difference would change your judgment?</li>
+<li><strong>Source check (advanced).</strong> In &quot;Interpreting Backtest Results&quot;, which claim does registered core source [1] (&quot;The Probability of Backtest Overfitting&quot;) support? State the claim and give two checks for the source&#39;s currency and definition.</li>
+<li><strong>Cross-article synthesis (advanced).</strong> The Related section notes: Required prerequisite: Economic Interpretation of Factor Strategies (INV-015). Using the core concepts of &quot;Interpreting Backtest Results&quot;, explain this connection and state one difference in question, evidence or boundary between this article and one of the related articles.</li>
+<li><strong>Concept check.</strong> In 2–3 sentences, explain the core concept of &quot;Interpreting Backtest Results&quot; and state one assumption or boundary.</li>
+<li><strong>Figure check.</strong> Read Figure 1 of &quot;Interpreting Backtest Results&quot;: INV-016: three-stage chain. Describe what it shows (object, unit or sample) and one relationship visible in it.</li>
+</ol>
+<details>
+<summary>Suggested answers</summary>
+
+<p><strong>1.</strong> 0.80% a month: <code>1.008^12-1 ≈ 10.03%</code>.</p>
+<p><strong>2.</strong> No. The simple multiple-testing threshold is about 3.02, and the result is gross of costs and not tested out of sample.</p>
+<p><strong>3.</strong> Significance is in-sample signal-to-noise; economic viability requires surviving costs, capacity and risk.</p>
+<p><strong>8.</strong> Reference answer: source [1] is Journal of Computational Finance; author manuscript hosted by David H. Bailey, &quot;The Probability of Backtest Overfitting&quot; (<a href="https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf" rel="noopener noreferrer">https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf</a>, accessed 2026-10-30), registered as a core source; its supported claim is row [1] of the source-to-claim map — answers should state that claim in their own words and say whether it is a definition, statistical measure or institutional background. Currency and definition checks: (1) compare the access date with the reference period or clause version cited in the article; (2) re-open the source page to confirm the indicator code, units or clause wording have not changed, and if they have, re-check the claim against the source-to-claim map.</p>
+<p><strong>9.</strong> Reference answer: Required prerequisite: Economic Interpretation of Factor Strategies (INV-015). In light of the article&#39;s core idea: Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return. Also state the boundary or counterexample: Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return. The difference from a related article can lie in the object of study, data or sample definition, or the conditions under which the conclusion travels; credit any answer consistent with the texts.</p>
+<p><strong>10.</strong> Reference answer: Use a hypothetical 60-month backtest to separate statistical significance, trading costs, multiple trials and out-of-sample evidence, so a historical fit is not mistaken for a future return.</p>
+<p><strong>11.</strong> Reference answer — Figure 1, &quot;INV-016: three-stage chain&quot;. Caption: Figure 1: a three-stage chain in INV-016 — Fix the rules → Multiple testing → Out of sample. The three stages form a judgment chain, not the only path; labels come from the article text and carry no statistics. The sample is the article argument and units are marked in the text.</p>
+</details>
+
+<h2 id="section-17">Archival and documentary photographs</h2>
+<p>These photographs supplement the objects, institutions or historical background discussed above. They come from open-licence sources that permit commercial reuse and adaptation; they support the text and do not replace its explanatory or data figures.</p>
+<figure class="photo-figure" id="photo-PH-INV-016-01">
+  <picture>
+    <source type="image/webp" srcset="/photos/PH-INV-016-01/PH-INV-016-01-640.webp 640w, /photos/PH-INV-016-01/PH-INV-016-01-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 720px">
+    <img src="/photos/PH-INV-016-01/PH-INV-016-01-1024.webp" alt="Documentary photograph of quantitative analysis and data screens" width="1024" height="768" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>Photo 1: quantitative analysis and data screens. Documentary photograph; see the original source page for date and location. <span class="photo-credit">Author: Wikimedia Commons contributor; source: Wikimedia Commons; licence: CC BY-SA 3.0; cropped, resized and converted to WebP. · <a href="https://commons.wikimedia.org/wiki/File:Computer_monitor_screen_image_simulated.jpg" rel="noopener noreferrer">source page</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a></span></figcaption>
+</figure>
+
+<figure class="photo-figure" id="photo-PH-INV-016-02">
+  <picture>
+    <source type="image/webp" srcset="/photos/PH-INV-016-02/PH-INV-016-02-640.webp 640w, /photos/PH-INV-016-02/PH-INV-016-02-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 720px">
+    <img src="/photos/PH-INV-016-02/PH-INV-016-02-1024.webp" alt="Documentary photograph of the interior atrium of the Brussels Stock Exchange building" width="1024" height="768" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>Photo 2: Interior atrium of the Brussels Stock Exchange building. Documentary photograph (source date: 2024-11-20); see the original source page for date and location. <span class="photo-credit">Author: Bernard Lee; source: Wikimedia Commons; licence: CC0; resized and converted to WebP. · <a href="https://commons.wikimedia.org/wiki/File:Brussels_Stock_Exchange_(3).jpg" rel="noopener noreferrer">source page</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener noreferrer">CC0</a></span></figcaption>
+</figure>
+
+<h2 id="section-18">Source-to-claim map</h2>
+<p>This table maps each registered source to the claim it supports, so readers can check each item in order. Numbering matches the source list below; it adds no new sources and does not use one source to support claims it does not cover.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Claim supported</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[1] Journal of Computational Finance; author manuscript hosted by David H. Bailey</td>
+<td>The abstract states that standard anti-overfitting techniques such as hold-out tend to be unreliable in investment backtests and proposes combinatorially symmetric cross-validation to estimate the probability of backtest overfitting (PBO).</td>
+</tr>
+<tr>
+<td>[2] Journal of Portfolio Management; author manuscript hosted by David H. Bailey</td>
+<td>The abstract states that backtest optimizers search parameter combinations that maximize simulated historical performance, producing backtest overfitting, and that selection bias and uncontrolled trials create over-optimistic expectations; the Deflated Sharpe Ratio corrects for multiple-testing selection bias and non-normal returns.</td>
+</tr>
+<tr>
+<td>[3] OpenStax, Rice University</td>
+<td>The section states that an average return is meaningless without risk; the Sharpe ratio is the portfolio risk premium divided by the standard deviation of returns, and the Sharpe and Treynor measures are relative and need a benchmark or peer comparison.</td>
+</tr>
+<tr>
+<td>[4] OpenStax</td>
+<td>Used to check the public definition or institutional background for “backtest” and “overfitting”; all worked numbers remain teaching assumptions.</td>
+</tr>
+<tr>
+<td>[5] Investor.gov</td>
+<td>Official data and institutional entry point for further reading only; specific numbers and judgements in the body still follow the original sources.</td>
+</tr>
+<tr>
+<td>[6] CFA Institute</td>
+<td>Official data and institutional entry point for further reading only; specific numbers and judgements in the body still follow the original sources.</td>
+</tr>
+<tr>
+<td>[7] World Bank</td>
+<td>The World Bank Open Data indicator “Learning poverty: Share of Female Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[8] World Bank</td>
+<td>The World Bank Open Data indicator “Learning poverty: Share of Male Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[9] World Bank</td>
+<td>The World Bank Open Data indicator “Primary school age children out-of-school (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[10] World Bank</td>
+<td>The World Bank Open Data indicator “Female primary school age children out-of-school (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+</tbody></table>
+<h2 id="section-19">Sources</h2>
+<ol>
+<li>David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu. “The Probability of Backtest Overfitting.” <a href="https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf" rel="noopener noreferrer">https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf</a> (accessed 2026-10-30)</li>
+<li>David H. Bailey and Marcos López de Prado. “The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality.” <a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" rel="noopener noreferrer">https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf</a> (accessed 2026-10-30)</li>
+<li>Julie Dahlquist and Rainford Knight. “Principles of Finance, 15.4 Applications in Performance Measurement.” OpenStax. <a href="https://openstax.org/books/principles-finance/pages/15-4-applications-in-performance-measurement" rel="noopener noreferrer">https://openstax.org/books/principles-finance/pages/15-4-applications-in-performance-measurement</a> (accessed 2026-10-30)</li>
+<li>Steven A. Greenlaw; David Shapiro; Daniel MacDonald, <em>Principles of Economics 3e, 1.1 What Is Economics, and Why Is It Important?</em>, OpenStax. <a href="https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important</a></li>
+<li>U.S. Securities and Exchange Commission. <em>Investor.gov</em>. Investor.gov. <a href="https://www.investor.gov/" rel="noopener noreferrer">https://www.investor.gov/</a> (accessed 2026-11-25)</li>
+<li>CFA Institute. <em>Refresher readings</em>. CFA Institute. <a href="https://www.cfainstitute.org/en/membership/professional-development/refresher-readings" rel="noopener noreferrer">https://www.cfainstitute.org/en/membership/professional-development/refresher-readings</a> (accessed 2026-11-25)</li>
+<li>World Bank. <em>Learning poverty: Share of Female Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.FE" rel="noopener noreferrer">https://data.worldbank.org/indicator/SE.LPV.PRIM.FE</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>Learning poverty: Share of Male Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.MA" rel="noopener noreferrer">https://data.worldbank.org/indicator/SE.LPV.PRIM.MA</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>Primary school age children out-of-school (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.SD" rel="noopener noreferrer">https://data.worldbank.org/indicator/SE.LPV.PRIM.SD</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>Female primary school age children out-of-school (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.SD.FE" rel="noopener noreferrer">https://data.worldbank.org/indicator/SE.LPV.PRIM.SD.FE</a> (accessed 2026-12-19)</li>
+</ol>
+  <section class="article-demo" id="demo-check" data-demo="check" data-lang="en" aria-labelledby="demo-check-title" data-check-done="All three are covered: the core of this article is in place." data-check-pending="One item is still open: go back to the matching section and retell it with a number or counterexample." data-check-count="Ticked"> <header class="demo-head"> <div class="demo-head-top"> <p class="demo-eyebrow">Worked demo</p> <button class="demo-reset" type="button" data-demo-reset>Reset</button> </div> <h2 id="demo-check-title">Read-through check: can you say three things?</h2> <p class="demo-intro">No recitation needed. Tick each sentence below and see whether you can explain the mechanism, one worked example and one boundary in your own words.</p> </header>          <div class="demo-check"> <ul class="demo-check-list"> <li> <label> <input type="checkbox" data-check-index="0"> <span>Split a backtest into significance, costs, multiple attempts and out-of-sample performance and test each separately</span> </label> </li><li> <label> <input type="checkbox" data-check-index="1"> <span>Explain why fitting the past is not a forecast, and state what would make you reject the result</span> </label> </li><li> <label> <input type="checkbox" data-check-index="2"> <span>Name one condition under which the article’s conclusion does not hold</span> </label> </li> </ul> <p class="demo-check-status" data-out="checkStatus" role="status"> Ticked 0 / 3
+</p> </div> <p class="demo-footnote">The numbers are teaching assumptions that show relationships, not forecasts or investment advice.</p> </section><script type="module" src="/_astro/ArticleDemo.astro_astro_type_script_index_0_lang.Bmsl2eJv.js"></script> <p class="notice"> This article has passed the current publication gate. Factual, calculation and translation revisions update both language versions together. </p> <section class="article-cite" aria-labelledby="cite-heading"> <h2 id="cite-heading">Cite this article</h2> <p>For non-commercial citation, credit the author, title, site and link. Third-party sources remain under their own licences.</p> <code data-cite-text>Interpreting Backtest Results. 51invest, 2026-11-23. https://invest.51invest.com/en/learn/interpreting-backtest-results/</code> <div class="cite-actions"> <button type="button" data-copy-cite>Copy citation</button> <span data-cite-status role="status" aria-live="polite"></span> </div> </section> <nav class="article-pager" aria-label="Previous and next in this station"> <a href="/en/learn/factor-strategies-economic-interpretation/"> <small>Previous</small> <strong>Economic Interpretation of Factor Strategies</strong> </a> <a class="next" href="/en/learn/diversification-and-common-risk/"> <small>Next</small> <strong>Diversification and Common Risk</strong> </a> </nav> <p> <a class="button secondary" href="/en/"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class> <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>                </svg>Back to station </a> </p> </div> <aside class="article-aside" aria-label="Article information"> <section class="aside-card article-toc-aside"> <h2>Contents</h2> <ol> <li><a href="#section-1">Problem and output</a></li><li><a href="#section-2">Inputs and data requirements</a></li><li><a href="#section-3">Assumptions</a></li><li><a href="#section-4">Steps</a></li><li><a href="#section-5">Figure</a></li><li><a href="#section-6">Interpreting the result</a></li><li><a href="#section-7">Failure conditions</a></li><li><a href="#section-8">Verification</a></li><li><a href="#section-9">Reproduction</a></li><li><a href="#section-10">Reading checklist</a></li><li><a href="#section-12">Boundary case: Sixty months and twenty parameter sets: how much of the in-sample Sharpe is real?</a></li><li><a href="#section-13">Related</a></li><li><a href="#section-14">Reading and review</a></li><li><a href="#section-15">Figures in plain language</a></li><li><a href="#section-16">Exercises</a></li><li><a href="#section-17">Archival and documentary photographs</a></li><li><a href="#section-18">Source-to-claim map</a></li><li><a href="#section-19">Sources</a></li> </ol> </section> <section class="aside-card"> <h2>Learning objectives</h2> <ul> <li>Split a backtest into significance, costs, multiple attempts and out-of-sample performance and test each separately</li><li>Explain why fitting the past is not a forecast, and state what would make you reject the result</li> </ul> </section> <section class="aside-card"> <h2>Required prerequisites</h2> <ul> <li> <a href="/en/learn/factor-strategies-economic-interpretation/">INV-015 · Economic Interpretation of Factor Strategies</a> </li> </ul> </section> <section class="aside-card"> <h2>Recommended reading</h2> <ul> <li> <a href="/en/learn/factor-strategies-economic-interpretation/">INV-015 · Economic Interpretation of Factor Strategies</a> </li><li> <a href="/en/learn/diversification-and-common-risk/">INV-017 · Diversification and Common Risk</a> </li><li> <a href="https://economics.51invest.com/research/en/learn/hypothesis-testing-and-practical-significance/">RES-012 · Hypothesis Testing and Practical Significance</a> </li><li> <a href="https://economics.51invest.com/research/en/learn/linear-regression-introduction/">RES-013 · Introduction to Linear Regression</a> </li> </ul> </section> <section class="aside-card"> <h2>AI review record</h2> <p class="muted"> There is no human sign-off; these states come from the AI-only editorial review. </p> <ul> <li> Facts and calculations : AI review passed </li><li> Subject : AI review passed </li><li> English : AI review passed </li><li> Page : AI review passed </li> </ul> <p class="muted"> Review date: 2026-11-26 </p> </section> <section class="aside-card"> <h2>Sources</h2> <div class="source"> <a href="https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf" rel="noopener noreferrer" target="_blank">The Probability of Backtest Overfitting</a> <p>David H. Bailey; Jonathan M. Borwein; Marcos López de Prado; Qiji Jim Zhu · Journal of Computational Finance; author manuscript hosted by David H. Bailey</p> <p>Accessed: 2026-10-30 · License: Copyrighted by author; research use, no stated republication licence (cite-only)</p> <p>Supports: The abstract states that standard anti-overfitting techniques such as hold-out tend to be unreliable in investment backtests and proposes combinatorially symmetric cross-validation to estimate the probability of backtest overfitting (PBO).</p> </div><div class="source"> <a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" rel="noopener noreferrer" target="_blank">The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality</a> <p>David H. Bailey; Marcos López de Prado · Journal of Portfolio Management; author manuscript hosted by David H. Bailey</p> <p>Accessed: 2026-10-30 · License: Copyrighted by author; research use, no stated republication licence (cite-only)</p> <p>Supports: The abstract states that backtest optimizers search parameter combinations that maximize simulated historical performance, producing backtest overfitting, and that selection bias and uncontrolled trials create over-optimistic expectations; the Deflated Sharpe Ratio corrects for multiple-testing selection bias and non-normal returns.</p> </div><div class="source"> <a href="https://openstax.org/books/principles-finance/pages/15-4-applications-in-performance-measurement" rel="noopener noreferrer" target="_blank">Principles of Finance, 15.4 Applications in Performance Measurement</a> <p>Julie Dahlquist; Rainford Knight · OpenStax, Rice University</p> <p>Accessed: 2026-10-30 · License: CC BY-NC-SA 4.0</p> <p>Supports: The section states that an average return is meaningless without risk; the Sharpe ratio is the portfolio risk premium divided by the standard deviation of returns, and the Sharpe and Treynor measures are relative and need a benchmark or peer comparison.</p> </div><div class="source"> <a href="https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important" rel="noopener noreferrer" target="_blank">Principles of Economics 3e, 1.1 What Is Economics, and Why Is It Important?</a> <p>Steven A. Greenlaw; David Shapiro; Daniel MacDonald · OpenStax</p> <p>Accessed: 2026-11-25 · License: CC BY-NC-SA 4.0</p> <p>Supports: Used to check the public definition or institutional background for “backtest” and “overfitting”; all worked numbers remain teaching assumptions.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.FE" rel="noopener noreferrer" target="_blank">Learning poverty: Share of Female Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “Learning poverty: Share of Female Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.MA" rel="noopener noreferrer" target="_blank">Learning poverty: Share of Male Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “Learning poverty: Share of Male Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.SD" rel="noopener noreferrer" target="_blank">Primary school age children out-of-school (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “Primary school age children out-of-school (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/SE.LPV.PRIM.SD.FE" rel="noopener noreferrer" target="_blank">Female primary school age children out-of-school (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “Female primary school age children out-of-school (%)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div> </section> <section class="aside-card"> <h2>Background entries</h2> <p class="muted"> These links help further reading only; they do not replace the evidence above. Specific figures and judgements still rest on the sources listed above. </p> <div class="source"> <a href="https://www.investor.gov/" rel="noopener noreferrer" target="_blank">Investor.gov</a> <p>U.S. Securities and Exchange Commission · Investor.gov</p> <p>Accessed: 2026-11-25 · License: U.S. government work</p> </div><div class="source"> <a href="https://www.cfainstitute.org/en/membership/professional-development/refresher-readings" rel="noopener noreferrer" target="_blank">Refresher readings</a> <p>CFA Institute · CFA Institute</p> <p>Accessed: 2026-11-25 · License: CFA Institute terms</p> </div> </section> </aside> </div> </article><script type="module">var e=document.querySelector(`[data-reading-progress] span`),t=document.querySelector(`article`);if(e&&t){let n=()=>{let n=t.offsetTop,r=t.offsetHeight-window.innerHeight,i=r>0?(window.scrollY-n)/r:0;e.style.width=`${Math.min(1,Math.max(0,i))*100}%`};window.addEventListener(`scroll`,n,{passive:!0}),window.addEventListener(`resize`,n),n()}var n=document.querySelector(`[data-copy-cite]`),r=document.querySelector(`[data-cite-text]`),i=document.querySelector(`[data-cite-status]`);n?.addEventListener(`click`,async()=>{if(!r)return;let e=r.textContent?.trim()??``;try{await navigator.clipboard.writeText(e),i&&(i.textContent=document.documentElement.lang===`en`?`Copied`:`已复制`)}catch{i&&(i.textContent=document.documentElement.lang===`en`?`Copy failed; select the text manually.`:`复制失败，请手动选择文字。`)}window.setTimeout(()=>{i&&(i.textContent=``)},2500)});</script>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div class="footer-brand"> <span class="footer-mascot"><img src="/_astro/neutral-96.C_O3EMQo.webp" srcset="/_astro/neutral-96.C_O3EMQo.webp 96w, /_astro/neutral-192.DqZtmO9K.webp 192w" sizes="28px" width="28" height="28" alt class="mascot" loading="lazy" decoding="async"></span> <div> <strong>51Invest</strong> <p class="footer-note">A free, non-commercial knowledge site. Sources and definitions are stated; nothing here is investment advice. Review is AI-only and never presented as human sign-off or external peer review.</p> </div> </div> <nav class="footer-links" aria-label="Footer links"> <a href="https://51invest.com/en/">Home</a><a href="https://51invest.com/en/contents/">Content map</a><a href="https://51invest.com/en/topics/">Topics</a><a href="https://51invest.com/en/glossary/">Glossary</a><a href="https://51invest.com/en/search/">Search</a><a href="https://charts.51invest.com/en/">Charts</a><a href="https://curriculum.51invest.com/en/">Curriculum</a><a href="https://ai.51invest.com/en/">AI tools</a><a href="https://51invest.com/en/image-credits/">Image credits</a><a href="https://51invest.com/en/about/">About</a><a href="https://51invest.com/en/method/">Method</a><a href="https://51invest.com/en/corrections/">Corrections</a><a href="https://51invest.com/en/privacy/">Privacy</a><a href="https://nav.51invest.com/">Directory</a> </nav> </div> </footer> <nav class="core-mobile-nav" aria-label="Quick navigation"> <a class="core-mobile-link" href="https://51invest.com/en/" aria-label="Home" title="Home"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>    <path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path>             </svg> <span>Home</span> </a><a class="core-mobile-link" href="https://economics.51invest.com/en/" aria-label="Economics" title="Economics"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>Economics</span> </a><a class="core-mobile-link" href="https://curriculum.51invest.com/en/" aria-label="Curriculum" title="Curriculum"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>               </svg> <span>Curriculum</span> </a><a class="core-mobile-link" href="https://charts.51invest.com/en/" aria-label="Charts" title="Charts"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>Charts</span> </a><a class="core-mobile-link" href="https://ai.51invest.com/en/" aria-label="AI Tools" title="AI Tools"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>                <path d="M9 3h6"></path><path d="M10 3v5L5 17a3 3 0 0 0 2.6 4h8.8a3 3 0 0 0 2.6-4L14 8V3"></path><path d="M7 15h10"></path> </svg> <span>AI Tools</span> </a> </nav><script type="module">var e=document.documentElement,t=[`auto`,`light`,`dark`],n=matchMedia(`(prefers-color-scheme: dark)`),r=()=>{let t=e.dataset.themeMode;return t===`light`||t===`dark`?t:`auto`},i=()=>{let e=location.hostname.toLowerCase();return e===`51invest.com`||e.endsWith(`.51invest.com`)?`; Domain=.51invest.com`:``},a=e=>{try{localStorage.setItem(`51invest-theme`,e)}catch{}try{let t=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-theme=${e}; Path=/; Max-Age=31536000; SameSite=Lax${i()}${t}`}catch{}},o=e=>{document.querySelectorAll(`[data-theme-toggle]`).forEach(t=>{let n=t.dataset[`label${e[0].toUpperCase()}${e.slice(1)}`];n&&(t.setAttribute(`aria-label`,n),t.setAttribute(`title`,n))})},s=t=>{e.dataset.themeMode=t,e.dataset.theme=t===`auto`?n.matches?`dark`:`light`:t,a(t),o(t)};o(r()),document.querySelectorAll(`[data-theme-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{s(t[(t.indexOf(r())+1)%t.length])})}),n.addEventListener(`change`,()=>{r()===`auto`&&(e.dataset.theme=n.matches?`dark`:`light`)}),document.querySelectorAll(`[data-language-link]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.languageLink;if(t===`zh`||t===`en`){try{localStorage.setItem(`51invest-language`,JSON.stringify(t))}catch{}try{let e=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-language=${t}; Path=/; Max-Age=31536000; SameSite=Lax${i()}${e}`}catch{}}})});</script> </body> </html>

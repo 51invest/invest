@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en" data-theme="light" data-theme-mode="auto"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Earnings-Quality Analysis · 51Invest</title><meta name="description" content="Judge whether reported profit is sustainable, cash-backed and comparable: reconcile net income to operating cash flow, then explain the gap through accruals, revenue quality, non-GAAP adjustments and notes; all example numbers are hypothetical."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="https://invest.51invest.com/en/learn/earnings-quality-analysis/"><link rel="alternate" hreflang="zh-CN" href="https://invest.51invest.com/learn/earnings-quality-analysis/" />
+    <link rel="alternate" hreflang="en" href="https://invest.51invest.com/en/learn/earnings-quality-analysis/" />
+    <link rel="alternate" hreflang="x-default" href="https://invest.51invest.com/learn/earnings-quality-analysis/" /><link rel="alternate" type="application/rss+xml" title="51Invest RSS" href="https://51invest.com/en/rss.xml"><meta property="og:site_name" content="51invest"><meta property="og:type" content="article"><meta property="og:title" content="Earnings-Quality Analysis · 51Invest"><meta property="og:description" content="Judge whether reported profit is sustainable, cash-backed and comparable: reconcile net income to operating cash flow, then explain the gap through accruals, revenue quality, non-GAAP adjustments and notes; all example numbers are hypothetical."><meta property="og:url" content="https://invest.51invest.com/en/learn/earnings-quality-analysis/"><meta property="og:image" content="https://51invest.com/_astro/invest.BvA4ePpS.png"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Earnings-Quality Analysis · 51Invest"><meta name="twitter:description" content="Judge whether reported profit is sustainable, cash-backed and comparable: reconcile net income to operating cash flow, then explain the gap through accruals, revenue quality, non-GAAP adjustments and notes; all example numbers are hypothetical."><meta name="twitter:image" content="https://51invest.com/_astro/invest.BvA4ePpS.png"><meta property="article:published_time" content="2026-11-23"><meta property="article:modified_time" content="2026-12-21"><meta property="article:section" content="Method"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Earnings-Quality Analysis","description":"Judge whether reported profit is sustainable, cash-backed and comparable: reconcile net income to operating cash flow, then explain the gap through accruals, revenue quality, non-GAAP adjustments and notes; all example numbers are hypothetical.","inLanguage":"en","mainEntityOfPage":"https://invest.51invest.com/en/learn/earnings-quality-analysis/","datePublished":"2026-11-23","dateModified":"2026-12-21","articleSection":"Method","author":{"@type":"Organization","name":"51invest AI 编辑部","url":"https://51invest.com/"},"publisher":{"@type":"Organization","name":"51invest","url":"https://51invest.com/","logo":{"@type":"ImageObject","url":"https://51invest.com/_astro/neutral-256.BHYlj1ou.png"}},"image":["https://51invest.com/_astro/neutral-256.BHYlj1ou.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://51invest.com/en/"},{"@type":"ListItem","position":2,"name":"Investing","item":"https://invest.51invest.com/en/"},{"@type":"ListItem","position":3,"name":"Earnings-Quality Analysis","item":"https://invest.51invest.com/en/learn/earnings-quality-analysis/"}]}]}</script><link rel="icon" type="image/png" href="/_astro/neutral-128.BcBM7PSp.png"><script>
+  (() => {
+    const root = document.documentElement;
+    const readCookie = key => {
+      try {
+        return document.cookie.split('; ').find(value => value.startsWith(`51invest-${key}=`))?.split('=').slice(1).join('=') ?? null;
+      } catch {
+        return null;
+      }
+    };
+    const readLocal = key => {
+      try {
+        return localStorage.getItem(`51invest-${key}`);
+      } catch {
+        return null;
+      }
+    };
+    const storedTheme = readCookie('theme') || readLocal('theme');
+    const mode = ['light', 'dark', 'auto'].includes(storedTheme) ? storedTheme : 'auto';
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      root.dataset.theme = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      root.dataset.themeMode = mode;
+    };
+    apply();
+    media.addEventListener('change', () => {
+      if (root.dataset.themeMode === 'auto') apply();
+    });
+    // Cross-subdomain language preference: on a site root, honour the shared
+    // English preference once; explicit /en/ links and the language switch keep working.
+    try {
+      const storedLanguage = readCookie('language');
+      if (storedLanguage === 'en' && location.pathname === '/' && !location.search.includes('noredirect')) {
+        location.replace(`/en/${location.search}${location.hash}`);
+      }
+    } catch {
+      /* Navigation must never fail because storage is unavailable. */
+    }
+  })();
+</script><script>
+      (() => {
+        const host = location.hostname;
+        if (host === 'www.51invest.com' || (host === '51invest.com' && location.protocol === 'http:')) {
+          location.replace(`https://51invest.com/${location.pathname}${location.search}${location.hash}`);
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.wLBjlFPc.css"></head> <body>  <a class="skip-link" href="#main">Skip to content</a> <header class="site-header"> <div class="container core-header-inner"> <a class="brand" href="/en/" aria-label="Investing · 51Invest"> <span class="brand-mascot"><img src="/_astro/neutral-96.C_O3EMQo.webp" srcset="/_astro/neutral-96.C_O3EMQo.webp 96w, /_astro/neutral-192.DqZtmO9K.webp 192w" sizes="34px" width="34" height="34" alt class="mascot" loading="eager" fetchpriority="high" decoding="async"></span> <span class="brand-copy"> <span class="brand-name">Investing</span> <span class="brand-caption">51INVEST</span> </span> </a> <nav class="core-desktop-nav" aria-label="Site navigation"> <a class="core-nav-link" href="https://51invest.com/en/"> Home </a><a class="core-nav-link" href="https://economics.51invest.com/en/"> Economics </a><a class="core-nav-link" href="https://finance.51invest.com/en/"> Finance </a><a class="core-nav-link active" href="/en/" aria-current="page"> Invest </a><a class="core-nav-link" href="https://history.51invest.com/en/"> History </a><a class="core-nav-link" href="https://curriculum.51invest.com/en/"> Curriculum </a><a class="core-nav-link" href="https://charts.51invest.com/en/"> Charts </a><a class="core-nav-link" href="https://ai.51invest.com/en/"> AI Tools </a><a class="core-nav-link" href="https://nav.51invest.com/"> Nav </a> </nav> <div class="core-header-tools"> <a class="icon-button" href="/learn/earnings-quality-analysis/" hreflang="zh-CN" lang="zh-CN" data-language-link="zh" aria-label="切换到中文" title="切换到中文"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>     <path d="M4 5h10"></path><path d="M9 3v2"></path><path d="M6 5c0 5 3 8 8 9"></path><path d="M12 11c-1 4-4 7-8 8"></path><path d="m14 20 4-10 4 10"></path><path d="M15.5 17h5"></path>            </svg> <span>中文</span> </a> <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="Change theme" title="Change theme" data-label-auto="Theme: auto" data-label-light="Theme: light" data-label-dark="Theme: dark"> <span class="theme-icon" data-theme-icon="auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>        <circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5v17"></path><path d="M12 7a5 5 0 0 1 0 10" fill="currentColor" stroke="none"></path>         </svg></span> <span class="theme-icon" data-theme-icon="light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>       <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>          </svg></span> <span class="theme-icon" data-theme-icon="dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>           </svg></span> <span class="theme-text" data-theme-text="auto">Auto</span> <span class="theme-text" data-theme-text="light">Light</span> <span class="theme-text" data-theme-text="dark">Dark</span> </button> </div> </div> </header> <main id="main" class="site-main" data-pagefind-body>  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div> <div class="container"> <nav class="breadcrumbs" aria-label="Breadcrumb"> <a href="https://51invest.com/en/" data-main-home>Home</a> <span class="sep">/</span> <a href="/en/">Investing</a> <span class="sep">/</span> <span aria-current="page">Earnings-Quality Analysis</span> </nav> </div> <article> <header class="article-header"> <div class="container"> <span class="article-type">Method</span> <h1 class="article-title">Earnings-Quality Analysis</h1> <p class="article-summary">Judge whether reported profit is sustainable, cash-backed and comparable: reconcile net income to operating cash flow, then explain the gap through accruals, revenue quality, non-GAAP adjustments and notes; all example numbers are hypothetical.</p>  <div class="meta-grid"> <div class="meta-item"><span>Module</span><strong>INV-M05 · 财报与质量分析</strong></div> <div class="meta-item"><span>Level</span><strong>Systematic</strong></div> <div class="meta-item"><span>Read</span><strong>15 min · 17 sections</strong></div> </div> <p class="demo-jump"> <a href="#demo-check"> This article has an interactive demo <span aria-hidden="true">↓</span> </a> </p> </div> </header> <div class="container article-layout"> <div class="article-body"> <div class="article-toc-mobile"> <details> <summary>Contents · 17 sections</summary> <ol> <li><a href="#section-1">Problem and output</a></li><li><a href="#section-2">Inputs and data requirements</a></li><li><a href="#section-3">Assumptions</a></li><li><a href="#section-4">Steps</a></li><li><a href="#section-5">Figure</a></li><li><a href="#section-6">Interpreting the result</a></li><li><a href="#section-7">Failure conditions</a></li><li><a href="#section-8">Verification</a></li><li><a href="#section-9">Reproduction</a></li><li><a href="#section-10">Knowledge-point review</a></li><li><a href="#section-21">Related</a></li><li><a href="#section-22">Figures in plain language</a></li><li><a href="#section-23">Exercises</a></li><li><a href="#section-24">Statistical and institutional background</a></li><li><a href="#section-25">Archival and documentary photographs</a></li><li><a href="#section-26">Source-to-claim map</a></li><li><a href="#section-27">Sources</a></li> </ol> </details> </div> <h2 id="section-1">Problem and output</h2>
+<p>Earnings-quality analysis asks whether profit is sustainable, cash-backed and comparable with peers and history. Inputs are three to five years of statements, notes, MD&amp;A and non-GAAP reconciliations. Outputs are a checklist covering accruals, cash conversion, revenue quality, capitalization, one-offs and accounting changes, plus falsification conditions. It does not replace audits.</p>
+<h2 id="section-2">Inputs and data requirements</h2>
+<ul>
+<li>Three to five years of statements, notes, MD&amp;A and the audit opinion [3].</li>
+<li>A full reconciliation of each non-GAAP measure to its closest GAAP measure [2].</li>
+<li>Peer data; policies for revenue, inventory, depreciation, capitalization and leases.</li>
+<li>Adjustments: stock compensation, restructuring, impairments, litigation and tax.</li>
+</ul>
+<h2 id="section-3">Assumptions</h2>
+<p>All example amounts are in the same hypothetical currency unit (no specific currency is intended). Example: revenue 1,000 (+10% year over year, about 909 a year earlier), net income 100, operating cash flow 80, capex 50; receivables 200 versus 160 a year earlier, so DSO rises from about 64 to 73 days; non-GAAP net income 125 excludes 15 of stock-based compensation and 10 of restructuring, although restructuring has recurred for three years.</p>
+<h2 id="section-4">Steps</h2>
+<ol>
+<li>Reconcile net income to operating cash flow: list depreciation, stock-based compensation and working-capital changes; compute <code>OCF/net income = 80/100 = 0.80</code>, <code>free cash flow = 80 - 50 = 30</code>, <code>FCF/net income = 0.30</code> and <code>accrual ratio = (100 - 80) / 1,250 = 1.6%</code> (average total assets are assumed: 1,200 opening, 1,300 closing). The statements are related but not equivalent; non-cash items explain part of the gap [1].</li>
+<li>Check revenue quality: recognition, returns, receivables and DSO, deferred revenue and channel inventory. Revenue grew 10% while receivables grew 25% (200/160 - 1) and DSO rose from about 64 to 73 days; this needs explanation.</li>
+<li>Check expenses: are R&amp;D, software and customer-acquisition costs expensed or capitalized; have depreciation lives or reserves been relaxed?</li>
+<li>Check one-offs: do restructuring, impairments and litigation recur? If so, treat them as operating costs.</li>
+<li>Check non-GAAP: require full reconciliation. Adding back stock-based compensation and recurring restructuring does not make adjusted profit of 125 cleaner than 100 [2].</li>
+<li>Check the balance sheet and notes: goodwill, leases, off-balance-sheet items, covenants, pensions and accounting changes.</li>
+<li>Compare across time and peers: three to five years, consistent accounting and common-size ratios.</li>
+<li>Falsify: OCF/net income below 0.8 for two years, DSO up another 10 days, restructuring in a fourth year, an auditor change or restatement. The 0.8, 10-day and 4-year thresholds are examples, not universal standards.</li>
+</ol>
+<h2 id="section-5">Figure</h2>
+<figure>
+  <svg role="img" aria-labelledby="fig-inv-008-chain-title fig-inv-008-chain-desc" viewBox="0 0 560 310" width="100%">
+    <title id="fig-inv-008-chain-title">Earnings-Quality Analysis: three-stage chain</title>
+    <desc id="fig-inv-008-chain-desc">Reconcile cash flow: Net income to operating cash flow; Strip one-offs: Restructuring, impairments, non-GAAP; Compare over time: 3–5 years, peers, same accounting</desc>
+    <rect x="0.5" y="0.5" width="559" height="309" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+    <rect x="24" y="16" width="512" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <rect x="24" y="16" width="5" height="86" rx="2.5" fill="var(--accent)"/>
+    <text x="44" y="35" font-size="9.5" letter-spacing="1.1" fill="var(--accent)" font-family="inherit">START</text>
+    <text x="44" y="56" font-size="13" font-weight="650" fill="var(--text)" font-family="inherit">Reconcile cash flow</text>
+    <text x="44" y="76" font-size="10.5" fill="var(--secondary)" font-family="inherit">Net income to operating cash flow</text>
+    <line x1="280" y1="102" x2="280" y2="108" stroke="var(--border)" stroke-width="1.5"/>
+    <path d="M276 106 L280 110 L284 106" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="24" y="112" width="512" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <rect x="24" y="112" width="5" height="86" rx="2.5" fill="var(--accent)"/>
+    <text x="44" y="131" font-size="9.5" letter-spacing="1.1" fill="var(--accent)" font-family="inherit">MECHANISM</text>
+    <text x="44" y="152" font-size="13" font-weight="650" fill="var(--text)" font-family="inherit">Strip one-offs</text>
+    <text x="44" y="172" font-size="10.5" fill="var(--secondary)" font-family="inherit">Restructuring, impairments, non-GAAP</text>
+    <line x1="280" y1="198" x2="280" y2="204" stroke="var(--border)" stroke-width="1.5"/>
+    <path d="M276 202 L280 206 L284 202" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="24" y="208" width="512" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <rect x="24" y="208" width="5" height="86" rx="2.5" fill="var(--accent)"/>
+    <text x="44" y="227" font-size="9.5" letter-spacing="1.1" fill="var(--accent)" font-family="inherit">CHECK</text>
+    <text x="44" y="248" font-size="13" font-weight="650" fill="var(--text)" font-family="inherit">Compare over time</text>
+    <text x="44" y="268" font-size="10.5" fill="var(--secondary)" font-family="inherit">3–5 years, peers, same accounting</text>
+  </svg>
+  <figcaption>Figure 1: a three-stage chain in Earnings-Quality Analysis — Reconcile cash flow → Strip one-offs → Compare over time. The three stages form a judgment chain, not the only path; labels come from the article text and carry no statistics. The sample is the article argument and units are marked in the text.</figcaption>
+</figure>
+
+<h2 id="section-6">Interpreting the result</h2>
+<p>Net income is an accounting construct, and cash flow is not pristine: working-capital timing, supplier finance, factoring and capex classification all move cash. In the example, revenue grows 10%, cash conversion is 0.80, free cash flow is 30% of net income and receivables grow 2.5 times as fast as revenue. Together these warrant investigation, not a fraud claim. Non-GAAP measures can add information, but excluding stock-based compensation and recurring restructuring overstates sustainable profit; the SEC requires reconciliation and equal or greater prominence for GAAP [2]. Separate recurring from timing differences.</p>
+<h2 id="section-7">Failure conditions</h2>
+<ul>
+<li>using one year or quarter, or stale, pre-restatement data</li>
+<li>treating operating cash flow as clean cash, ignoring working capital, factoring and supplier finance</li>
+<li>ignoring capex and capitalization, overstating free cash flow</li>
+<li>comparing companies with different accounting, such as LIFO versus FIFO, leases or capitalization</li>
+<li>accepting non-GAAP without reconciliation, or double-counting adjustments</li>
+<li>calling accounting differences fraud</li>
+</ul>
+<h2 id="section-8">Verification</h2>
+<ol>
+<li>Rebuild operating cash flow from balance-sheet changes and tie it to the cash flow statement.</li>
+<li>Add non-GAAP adjustments back to GAAP; check tax and share counts.</li>
+<li>Compare three to five years with peers on a consistent basis; test free cash flow, operating cash flow and net income side by side.</li>
+<li>Read the audit opinion and notes for restatements and going-concern language.</li>
+</ol>
+<h2 id="section-9">Reproduction</h2>
+<p>The checklist records year, revenue, net income, operating cash flow, capex, free cash flow, receivables, DSO, accrual ratio, non-GAAP adjustments and accounting changes. Formulas: <code>accrual ratio = (net income - operating cash flow) / average total assets</code>; <code>DSO = ending receivables / revenue × 365</code>. Attach sources and definitions.</p>
+<!-- kp-supplement:start -->
+<h2 id="section-10">Knowledge-point review</h2>
+<h3 id="section-11">earnings</h3>
+<p><strong>Definition</strong>: Earnings are accounting profit after revenue and costs, reflecting operating results but shaped by recognition, expenses and one-offs.</p>
+<p><strong>Mechanism</strong>: Revenue growth, gross margin, expense ratio and tax determine profit; sustainable earnings come from core operations and convert into cash.</p>
+<p><strong>Example</strong>: For example, 20 percent revenue growth from price cuts and easy credit lowers margins and raises receivables, weakening earnings quality.</p>
+<p><strong>Boundary</strong>: Earnings are not cash; accounting policy, channel stuffing, subsidies and asset sales flatter profit, and quarterly figures have base effects.</p>
+<h3 id="section-12">cash flow</h3>
+<p><strong>Definition</strong>: Cash flow is actual cash in and out; operating cash flow reflects core operations, and free cash flow after capex funds dividends, debt and buybacks.</p>
+<p><strong>Mechanism</strong>: Profit-cash gaps come from receivables, inventory, depreciation, amortisation and one-offs; cash conversion is a key quality measure.</p>
+<p><strong>Example</strong>: For example, net profit is 100 million but operating cash flow only 20 million as receivables and inventory surge.</p>
+<p><strong>Boundary</strong>: More cash flow is not always better; underinvestment, delayed payments and prepayments lift it short term but hurt long-term capacity, and quarters fluctuate.</p>
+<h3 id="section-13">assets</h3>
+<p><strong>Definition</strong>: Assets are resources controlled by a firm, including current, fixed, intangible, goodwill and financial assets, measured at cost or fair value.</p>
+<p><strong>Mechanism</strong>: Asset structure reflects business model and capital intensity; turnover, impairment, off-balance items and quality determine real value.</p>
+<p><strong>Example</strong>: For example, asset-light software has little fixed assets but more goodwill and capitalised R&amp;D, while manufacturing is capital-heavy.</p>
+<p><strong>Boundary</strong>: Assets are not value guarantees; goodwill, receivables and inventory can be overstated, off-balance liabilities and impairment change equity, and book value is not realisable value.</p>
+<h3 id="section-14">leverage</h3>
+<p><strong>Definition</strong>: Leverage is debt relative to equity or cash flow, magnifying gains and losses and adding fixed obligations.</p>
+<p><strong>Mechanism</strong>: Net debt, interest cover, maturity and covenants determine risk; floating rates and short debt funding long assets amplify refinancing pressure.</p>
+<p><strong>Example</strong>: For example, a firm expands with cheap debt, but falling demand leaves interest and principal due, eroding equity.</p>
+<p><strong>Boundary</strong>: Leverage is not a free accelerator; high leverage triggers covenants and distressed sales under stress, and off-balance liabilities and leases hide it.</p>
+<h3 id="section-15">accounting estimates</h3>
+<p><strong>Definition</strong>: Accounting estimates are management judgments on useful lives, bad debts, inventory write-downs, impairment, warranties and revenue recognition.</p>
+<p><strong>Mechanism</strong>: Estimates affect profit and asset values and should rest on history and reasonable assumptions; aggressive or conservative choices distort comparability and future adjustments.</p>
+<p><strong>Example</strong>: For example, extending useful lives cuts current depreciation and lifts profit without changing physical wear.</p>
+<p><strong>Boundary</strong>: Estimates are not objective facts; incentives, industry practice and audit quality matter, changes can hide deteriorating trends, and footnotes and cash flow are essential.</p>
+<h3 id="section-16">financial anomalies and analysis framework</h3>
+<p><strong>Definition</strong>: Financial anomalies are signals diverging from economic reality, such as profit-cash gaps, abnormal receivables or inventory, related-party deals and frequent restatements.</p>
+<p><strong>Mechanism</strong>: An analysis framework starts from the business model and cross-checks growth, margins, cash, assets, leverage and governance to assess sustainability and risk.</p>
+<p><strong>Example</strong>: For example, rising profit with negative operating cash flow and receivables growing faster than revenue is a classic warning cluster.</p>
+<p><strong>Boundary</strong>: Anomalies are not convictions; expansion, M&amp;A and seasonality can explain them, single metrics mislead, and multi-period, peer and footnote work is needed.</p>
+<h3 id="section-17">Data and institutional check: earnings quality</h3>
+<p>Before using &quot;earnings quality&quot; on real data, check four things. First, the unit: is the source reporting a level, a growth rate, an index or a share, and is the denominator output, population, labour force or financial assets? A sentence that changes its denominator can reverse its conclusion. Second, the time convention: nominal and real values, seasonally adjusted and unadjusted series, and fiscal versus calendar years cannot be spliced without a stated base period and conversion method. This matters most when the claim concerns accruals.</p>
+<p>Third, the institutional boundary. operating cash flow is defined by a particular legal, supervisory and accounting regime; another regime may not cover the same entities, so a cross-country comparison must first show that one rule binds the same sample. Fourth, run a reverse check: recompute the key ratio from an independent source and confirm at least the order of magnitude, direction and unit before discussing causation.</p>
+<h3 id="section-18">Boundary conditions and transfer exercises: earnings quality</h3>
+<p>Learning &quot;earnings quality&quot; should not stop at a definition. The real exercise is to separate it from &quot;accruals&quot;: the first answers which variable is moving, the second answers through which channel it affects the outcome. They often appear together, but one describes a state and the other a transmission; writing transmission as a state turns correlation into causation. The difference from &quot;operating cash flow&quot; is one of level: the first can be observed in a single entity, the latter requires a common rule binding the same sample. Mix the three layers and an article can appear comprehensive while testing nothing.</p>
+<p>Transfer practice changes three dimensions, one at a time. Change the entity: from firm to household, from bank to fund; do the numerator and denominator of earnings quality still hold? Change the time: from quarterly to annual, from normal to crisis; are the parameters stable? Change the institution: under another regime, does the incentive behind accruals reverse? If the same mechanism survives all three, the concept is learned; if it collapses on the first change, what was remembered is a case, not a concept.</p>
+<p>End with a self-test: explain &quot;earnings quality&quot; in 100 words, including one unit, one time convention and one counterexample; then explain in 100 words when &quot;accruals&quot; fails. If either is missing, return to the module parent and the sibling main article and align definitions and conventions first. Module depth is not word count; it is the ability to give a checkable judgement after changing entity, time and institution.</p>
+<!-- kp-supplement:end -->
+
+<!-- kp-expansion-2026-11-25 -->
+<h3 id="section-19">Decision table: earnings, cash flow, assets</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Question</th>
+<th>Failure signal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>earnings</td>
+<td>Can the concept be tied to an observable proxy rather than a label?</td>
+<td>The proxy tracks the name, not behaviour</td>
+</tr>
+<tr>
+<td>cash flow</td>
+<td>Can the mechanism be tested independently, with a counterexample?</td>
+<td>Only a story remains, with nothing that could refute it</td>
+</tr>
+<tr>
+<td>assets</td>
+<td>Does the boundary state sample, period, institution and scale?</td>
+<td>It reverses in another setting without explanation</td>
+</tr>
+</tbody></table>
+<h3 id="section-20">Point-by-point knowledge check (INV-M05)</h3>
+<p>This module registers 6 knowledge points: earnings; cash flow; assets; leverage; accounting estimates; financial anomalies and analysis framework. The checklist below gathers the review requirement for each point so readers and editors can match it to the text, figures and sources; it reorganises existing register information and adds no new factual claims or data.</p>
+<ul>
+<li>earnings (linked articles: INV-008, INV-030): check that the definition, mechanism, scope conditions and a reproducible example are all present, and that wording is consistent across linked articles; add or narrow the relevant paragraph if anything is missing.</li>
+<li>cash flow (linked articles: INV-008, INV-030): check that the definition, mechanism, scope conditions and a reproducible example are all present, and that wording is consistent across linked articles; add or narrow the relevant paragraph if anything is missing.</li>
+<li>assets (linked articles: INV-008, INV-030): check that the definition, mechanism, scope conditions and a reproducible example are all present, and that wording is consistent across linked articles; add or narrow the relevant paragraph if anything is missing.</li>
+<li>leverage (linked articles: INV-008, INV-030): check that the definition, mechanism, scope conditions and a reproducible example are all present, and that wording is consistent across linked articles; add or narrow the relevant paragraph if anything is missing.</li>
+<li>accounting estimates (linked articles: INV-008, INV-030): check that the definition, mechanism, scope conditions and a reproducible example are all present, and that wording is consistent across linked articles; add or narrow the relevant paragraph if anything is missing.</li>
+<li>financial anomalies and analysis framework (linked articles: INV-008, INV-030): check that the definition, mechanism, scope conditions and a reproducible example are all present, and that wording is consistent across linked articles; add or narrow the relevant paragraph if anything is missing.</li>
+</ul>
+<h2 id="section-21">Related</h2>
+<ul>
+<li>Required prerequisite: The Income Statement (FIN-018).</li>
+<li>Related reading: The Accounting Equation (FIN-017), Building an Investment Research Process (INV-005), Data Units and Statistical Definitions (RES-001).</li>
+<li>Background entry points: [5][6]; for finding official data and rules on the topic, not a substitute for evidence in the body.</li>
+</ul>
+<h2 id="section-22">Figures in plain language</h2>
+<p>The three figures below check the mechanism, boundary and comparison in this article; labels come from its own sections, not new data.</p>
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-chain-title fig-batch-chain-desc" viewBox="0 0 340 304" width="100%">
+    <title id="fig-batch-chain-title">Earnings-Quality Analysis: mechanism chain</title>
+    <desc id="fig-batch-chain-desc">Earnings-Quality Analysis — three-step structure: problem, mechanism, judgment. Labels come from the article's sections, not new data.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Earnings-Quality Analysis: mechanism chain</text>
+    <text x="14" y="38" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Labels come from the article's sections; all three steps matter.</text>
+    <line x1="14" y1="46" x2="326" y2="46" stroke="var(--border)" stroke-width="1"/>
+    <g>
+      <rect x="14" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="22" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Problem</text>
+      <text x="22" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Judge if reported</text>
+      <text x="22" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start"> profit is…</text>
+      <text x="22" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Judge if reporte</text>
+      <text x="22" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">d profit is</text>
+      <text x="22" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">sustainable,</text>
+      <text x="22" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">cash-backed and</text>
+      <text x="22" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">comparable…</text>
+    </g>
+      <g>
+      <rect x="123" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="131" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Reproduction</text>
+      <text x="131" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Reproduction:</text>
+      <text x="131" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">The checklist…</text>
+      <text x="131" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Reproduction:</text>
+      <text x="131" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">The checklist</text>
+      <text x="131" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">records year,</text>
+      <text x="131" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">revenue, net</text>
+      <text x="131" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">income, operatin…</text>
+    </g>
+      <g>
+      <rect x="232" y="54" width="94" height="180" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+      <text x="240" y="72" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Inputs and data requirements</text>
+      <text x="240" y="90" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Three to five</text>
+      <text x="240" y="102" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">years of statemen…</text>
+      <text x="240" y="124" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Three to five</text>
+      <text x="240" y="141" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">years of stateme</text>
+      <text x="240" y="158" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">nts, notes,</text>
+      <text x="240" y="175" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">MD&amp;A and the</text>
+      <text x="240" y="192" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">audit opinion .…</text>
+    </g>
+    <line x1="108" y1="144" x2="123" y2="144" stroke="var(--border)" stroke-width="1.1"/>
+    <path d="M120 140 L125 144 L120 148" fill="none" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="217" y1="144" x2="232" y2="144" stroke="var(--border)" stroke-width="1.1"/>
+    <path d="M229 140 L234 144 L229 148" fill="none" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="14" y1="250" x2="326" y2="250" stroke="var(--border)" stroke-width="1"/>
+    <text x="14" y="266" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Reading order: test the problem, then the mechanism, then whether the judgment overreaches.</text>
+    <text x="14" y="280" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">If a middle step lacks evidence, later conclusions are hypotheses, not facts.</text>
+    <text x="14" y="294" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Structural illustration, not a new data chart; sample is the article's own argument.</text>
+  </svg>
+  <figcaption>Figure 2: Earnings-Quality Analysis — mechanism chain: problem, mechanism, judgment. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-boundary-title fig-batch-boundary-desc" viewBox="0 0 340 244" width="100%">
+    <title id="fig-batch-boundary-title">Earnings-Quality Analysis: boundary</title>
+    <desc id="fig-batch-boundary-desc">Separates conditions where the claim holds from those where it fails; a local example is not universal.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Earnings-Quality Analysis: when does it hold?</text>
+    <line x1="14" y1="34" x2="326" y2="34" stroke="var(--border)" stroke-width="1"/>
+    <rect x="14" y="44" width="312" height="38" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="170" y="62" font-size="8.8" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="middle">Check the conditions before the conclusion</text>
+    <text x="170" y="75" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="middle">If conditions, definitions or samples change, recompute the conclusion</text>
+    <line x1="170" y1="82" x2="90" y2="104" stroke="var(--border)" stroke-width="1.1"/>
+    <line x1="170" y1="82" x2="250" y2="104" stroke="var(--border)" stroke-width="1.1"/>
+    <rect x="14" y="104" width="148" height="100" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="24" y="122" font-size="8.6" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Holds</text>
+    <text x="24" y="138" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">using one year or quarter,</text>
+      <text x="24" y="154" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">or stale, pre-restatement</text>
+      <text x="24" y="170" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">data treating operating</text>
+      <text x="24" y="186" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">cash flow as clean cash…</text>
+    <rect x="178" y="104" width="148" height="100" rx="8" fill="var(--gold)" opacity="0.18" stroke="var(--border)"/>
+    <text x="188" y="122" font-size="8.6" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Fails / rewrite</text>
+    <text x="188" y="138" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Earnings-quality analysis</text>
+      <text x="188" y="154" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">asks whether profit is</text>
+      <text x="188" y="170" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">sustainable, cash-backed</text>
+      <text x="188" y="186" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">and comparable with peers…</text>
+    <line x1="14" y1="216" x2="326" y2="216" stroke="var(--border)" stroke-width="1"/>
+    <text x="14" y="232" font-size="8.3" fill="var(--muted)" font-family="inherit" text-anchor="start">Boundary illustration; sample is the article's own argument; units as stated in the text.</text>
+  </svg>
+  <figcaption>Figure 3: Earnings-Quality Analysis — boundary: when the claim holds, and when it fails. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="fig-batch-compare-title fig-batch-compare-desc" viewBox="0 0 340 252" width="100%">
+    <title id="fig-batch-compare-title">Earnings-Quality Analysis: object, conditions and common mistakes</title>
+    <desc id="fig-batch-compare-desc">Three rows compare the concept, its conditions and common mistakes; comparison is not equivalence and does not replace a definition.</desc>
+    <text x="14" y="22" font-size="10.5" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Earnings-Quality Analysis: object, conditions and common mistakes at a glance</text>
+    <line x1="14" y1="34" x2="326" y2="34" stroke="var(--border)" stroke-width="1"/>
+    <text x="82" y="46" font-size="8.4" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">This article</text>
+    <text x="200" y="46" font-size="8.4" font-weight="650" fill="var(--text)" font-family="inherit" text-anchor="start">Commonly confused</text>
+    <g>
+      <rect x="14" y="52" width="312" height="58" fill="transparent" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="72" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Object</text>
+      <text x="82" y="72" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Judge if reported</text>
+      <text x="82" y="88" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">profit is sustainable…</text>
+      <text x="200" y="72" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Adjacent concepts / common claims</text>
+    </g>
+    <g>
+      <rect x="14" y="110" width="312" height="58" fill="var(--surface-2)" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="130" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Conditions</text>
+      <text x="82" y="130" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">using one year or</text>
+      <text x="82" y="146" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">quarter, or stale…</text>
+      <text x="200" y="130" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Earnings-quality analysis asks</text>
+      <text x="200" y="146" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">if profit is sustainable…</text>
+    </g>
+    <g>
+      <rect x="14" y="168" width="312" height="58" fill="transparent" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="22" y="188" font-size="8.4" font-weight="650" fill="var(--muted)" font-family="inherit" text-anchor="start">Check</text>
+      <text x="82" y="188" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Define first, then compare; never judge</text>
+      <text x="82" y="204" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">labels only</text>
+      <text x="200" y="188" font-size="8.4" fill="var(--text)" font-family="inherit" text-anchor="start">Correlation is not causation; a local case is not universal</text>
+    </g>
+    <text x="14" y="244" font-size="8.2" fill="var(--muted)" font-family="inherit" text-anchor="start">Comparison illustration; sample is the article's own argument; units as stated in the text.</text>
+  </svg>
+  <figcaption>Figure 4: Earnings-Quality Analysis — comparison of object, conditions and common mistakes. Sample: the article's own argument; units as stated in the text.</figcaption>
+</figure>
+
+<h2 id="section-23">Exercises</h2>
+<ol>
+<li><strong>Concept.</strong> Why can net income rise while operating cash flow falls?</li>
+<li><strong>Calculation.</strong> With the example numbers, what are OCF/net income, FCF/net income and DSO?</li>
+<li><strong>Applicability.</strong> How does capitalizing software affect a comparison with peers?</li>
+<li>In 100 words, state the core metric in &quot;Earnings-Quality Analysis&quot;, including its denominator and unit.</li>
+<li>Write &quot;earnings quality&quot; and &quot;accruals&quot; as observable variables and name the time gap between them.</li>
+<li>Find one rule change in &quot;operating cash flow&quot; and explain how it changes sample coverage.</li>
+<li>In &quot;Earnings-Quality Analysis&quot;: Run a counterfactual with this article&#39;s method: change one variable and hold the rest fixed.</li>
+<li>In &quot;Earnings-Quality Analysis&quot;: If you switched to an independent source, which order of magnitude would move most, and why?</li>
+<li>In &quot;Earnings-Quality Analysis&quot;: Write one falsifiable claim with an observable signal, a waiting period and a review metric.</li>
+<li><strong>Actor analysis.</strong> Pick one actor in the text and list its gains, constraints and information set before and after the event. Then explain which constraint is most likely to loosen through institutional change, focusing on &quot;earnings quality&quot;.</li>
+<li><strong>Source check.</strong> Return to source [1], Beginners&#39; Guide to Financial Statement, and locate one checkable fact about &quot;earnings quality&quot; used in &quot;Earnings-Quality Analysis&quot;. Record its publication date and definition; if the figure were later revised, identify which conclusion in the article would need rewriting.</li>
+<li><strong>Source check (advanced).</strong> In &quot;Earnings-Quality Analysis&quot;, which claim does registered core source [1] (&quot;Beginners&#39; Guide to Financial Statement&quot;) support? State the claim and give two checks for the source&#39;s currency and definition.</li>
+<li><strong>Cross-article synthesis (advanced).</strong> The Related section notes: Required prerequisite: The Income Statement (FIN-018). Using the core concepts of &quot;Earnings-Quality Analysis&quot;, explain this connection and state one difference in question, evidence or boundary between this article and one of the related articles.</li>
+</ol>
+<details>
+<summary>Suggested answers</summary>
+
+<p><strong>1.</strong> Rising receivables or inventory, earlier revenue recognition, non-cash gains or payables changes can separate profit from cash.</p>
+<p><strong>2.</strong> 0.80; 0.30; DSO 73 days, versus about 64 days a year earlier (160/909 × 365).</p>
+<p><strong>3.</strong> Capitalization defers expense and raises current profit and assets, reducing current expense and cash-flow pressure; adjust capitalization, amortization and free cash flow first.</p>
+<p><strong>12.</strong> Reference answer: source [1] is U.S. Securities and Exchange Commission, &quot;Beginners&#39; Guide to Financial Statement&quot; (<a href="https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide" rel="noopener noreferrer">https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide</a>, accessed 2026-10-30), registered as a core source; its supported claim is row [1] of the source-to-claim map — answers should state that claim in their own words and say whether it is a definition, statistical measure or institutional background. Currency and definition checks: (1) compare the access date with the reference period or clause version cited in the article; (2) re-open the source page to confirm the indicator code, units or clause wording have not changed, and if they have, re-check the claim against the source-to-claim map.</p>
+<p><strong>13.</strong> Reference answer: Required prerequisite: The Income Statement (FIN-018). In light of the article&#39;s core idea: Example: For example, 20 percent revenue growth from price cuts and easy credit lowers margins and raises receivables, weakening earnings quality. Also state the boundary or counterexample: Example: For example, 20 percent revenue growth from price cuts and easy credit lowers margins and raises receivables, weakening earnings quality. The difference from a related article can lie in the object of study, data or sample definition, or the conditions under which the conclusion travels; credit any answer consistent with the texts.</p>
+</details>
+
+<h2 id="section-24">Statistical and institutional background</h2>
+<p>The official statistical definitions and institutional background for this topic are available in [4]. These pages are used to check concept boundaries and data entry points; they do not replace the dated figures in the main text.</p>
+<h2 id="section-25">Archival and documentary photographs</h2>
+<p>These photographs supplement the objects, institutions or historical background discussed above. They come from open-licence sources that permit commercial reuse and adaptation; they support the text and do not replace its explanatory or data figures.</p>
+<figure class="photo-figure" id="photo-PH-INV-008-01">
+  <picture>
+    <source type="image/webp" srcset="/photos/PH-INV-008-01/PH-INV-008-01-640.webp 640w, /photos/PH-INV-008-01/PH-INV-008-01-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 720px">
+    <img src="/photos/PH-INV-008-01/PH-INV-008-01-1024.webp" alt="Documentary photograph of financial reports and accounting documents" width="1024" height="1350" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>Photo 1: financial reports and accounting documents. Documentary photograph; see the original source page for date and location. <span class="photo-credit">Author: Erfgoedcel Denderland; source: Wikimedia Commons; licence: CC BY-SA 4.0; cropped, resized and converted to WebP. · <a href="https://commons.wikimedia.org/wiki/File:Boekhoudkundig_document_van_Zeeberg_AAIGEM-082.jpg" rel="noopener noreferrer">source page</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer">CC BY-SA 4.0</a></span></figcaption>
+</figure>
+
+<h2 id="section-26">Source-to-claim map</h2>
+<p>This table maps each registered source to the claim it supports, so readers can check each item in order. Numbering matches the source list below; it adds no new sources and does not use one source to support claims it does not cover.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Claim supported</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[1] U.S. Securities and Exchange Commission</td>
+<td>The guide explains that a balance sheet shows assets, liabilities and equity at a point in time, an income statement reports revenue and expenses over a period, and a cash flow statement tracks cash inflows and outflows; cash flows are related but not equivalent to net income and adjust for non-cash items such as depreciation.</td>
+</tr>
+<tr>
+<td>[2] U.S. Securities and Exchange Commission, Division of Corporation Finance</td>
+<td>The SEC states that non-GAAP measures are permitted if not misleading; they must be reconciled to the most comparable GAAP measure, GAAP must be presented with equal or greater prominence, and adjustments that exclude normal expenses or change accounting principles may be misleading.</td>
+</tr>
+<tr>
+<td>[3] U.S. Securities and Exchange Commission</td>
+<td>Item 7 MD&amp;A gives management&#39;s explanation of operating results, liquidity and critical accounting judgments, while the notes and audited financial statements support checking accounting policies.</td>
+</tr>
+<tr>
+<td>[4] SEC</td>
+<td>The page provides an official statistical, institutional or data entry point for background reading; specific figures in the article remain supported by the existing sources.</td>
+</tr>
+<tr>
+<td>[5] CFA Institute</td>
+<td>Official data and institutional entry point for further reading only; specific numbers and judgements in the body still follow the original sources.</td>
+</tr>
+<tr>
+<td>[6] FINRA</td>
+<td>Official data and institutional entry point for further reading only; specific numbers and judgements in the body still follow the original sources.</td>
+</tr>
+<tr>
+<td>[7] World Bank</td>
+<td>The World Bank Open Data indicator “Revenue, excluding grants (% of GDP)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[8] World Bank</td>
+<td>The World Bank Open Data indicator “Other taxes (% of revenue)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[9] World Bank</td>
+<td>The World Bank Open Data indicator “B-READY: Labor Pillar 1: Quality of Labor Regulations” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+<tr>
+<td>[10] World Bank</td>
+<td>The World Bank Open Data indicator “B-READY: Taxation Pillar 1: Quality of Regulations on Taxation” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</td>
+</tr>
+</tbody></table>
+<h2 id="section-27">Sources</h2>
+<ol>
+<li>U.S. Securities and Exchange Commission. “Beginners&#39; Guide to Financial Statement.” <a href="https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide" rel="noopener noreferrer">https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide</a> (accessed 2026-10-30)</li>
+<li>U.S. Securities and Exchange Commission. “Non-GAAP Financial Measures.” <a href="https://www.sec.gov/divisions/corpfin/guidance/nongaapinterp.htm" rel="noopener noreferrer">https://www.sec.gov/divisions/corpfin/guidance/nongaapinterp.htm</a> (accessed 2026-10-30)</li>
+<li>U.S. Securities and Exchange Commission. “How to Read a 10-K.” <a href="https://www.sec.gov/answers/reada10k.htm" rel="noopener noreferrer">https://www.sec.gov/answers/reada10k.htm</a> (accessed 2026-10-30)</li>
+<li>U.S. Securities and Exchange Commission. <em>Investor.gov</em>. SEC. <a href="https://www.investor.gov/" rel="noopener noreferrer">https://www.investor.gov/</a> (accessed 2026-11-25)</li>
+<li>CFA Institute. <em>Refresher readings</em>. CFA Institute. <a href="https://www.cfainstitute.org/en/membership/professional-development/refresher-readings" rel="noopener noreferrer">https://www.cfainstitute.org/en/membership/professional-development/refresher-readings</a> (accessed 2026-11-25)</li>
+<li>FINRA. <em>FINRA investor education</em>. FINRA. <a href="https://www.finra.org/investors" rel="noopener noreferrer">https://www.finra.org/investors</a> (accessed 2026-11-25)</li>
+<li>World Bank. <em>Revenue, excluding grants (% of GDP) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/GC.REV.XGRT.GD.ZS" rel="noopener noreferrer">https://data.worldbank.org/indicator/GC.REV.XGRT.GD.ZS</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>Other taxes (% of revenue) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/GC.TAX.OTHR.RV.ZS" rel="noopener noreferrer">https://data.worldbank.org/indicator/GC.TAX.OTHR.RV.ZS</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>B-READY: Labor Pillar 1: Quality of Labor Regulations — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/IC.BRE.LB.P1" rel="noopener noreferrer">https://data.worldbank.org/indicator/IC.BRE.LB.P1</a> (accessed 2026-12-19)</li>
+<li>World Bank. <em>B-READY: Taxation Pillar 1: Quality of Regulations on Taxation — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/IC.BRE.TX.P1" rel="noopener noreferrer">https://data.worldbank.org/indicator/IC.BRE.TX.P1</a> (accessed 2026-12-19)</li>
+</ol>
+  <section class="article-demo" id="demo-check" data-demo="check" data-lang="en" aria-labelledby="demo-check-title" data-check-done="All three are covered: the core of this article is in place." data-check-pending="One item is still open: go back to the matching section and retell it with a number or counterexample." data-check-count="Ticked"> <header class="demo-head"> <div class="demo-head-top"> <p class="demo-eyebrow">Worked demo</p> <button class="demo-reset" type="button" data-demo-reset>Reset</button> </div> <h2 id="demo-check-title">Read-through check: can you say three things?</h2> <p class="demo-intro">No recitation needed. Tick each sentence below and see whether you can explain the mechanism, one worked example and one boundary in your own words.</p> </header>          <div class="demo-check"> <ul class="demo-check-list"> <li> <label> <input type="checkbox" data-check-index="0"> <span>Reconcile net income to operating cash flow, compute the conversion ratio, free cash flow and accrual ratio, and explain the gap</span> </label> </li><li> <label> <input type="checkbox" data-check-index="1"> <span>Audit non-GAAP adjustments and notes to spot restructuring that recurs year after year</span> </label> </li><li> <label> <input type="checkbox" data-check-index="2"> <span>Name one condition under which the article’s conclusion does not hold</span> </label> </li> </ul> <p class="demo-check-status" data-out="checkStatus" role="status"> Ticked 0 / 3
+</p> </div> <p class="demo-footnote">The numbers are teaching assumptions that show relationships, not forecasts or investment advice.</p> </section><script type="module" src="/_astro/ArticleDemo.astro_astro_type_script_index_0_lang.Bmsl2eJv.js"></script> <p class="notice"> This article has passed the current publication gate. Factual, calculation and translation revisions update both language versions together. </p> <section class="article-cite" aria-labelledby="cite-heading"> <h2 id="cite-heading">Cite this article</h2> <p>For non-commercial citation, credit the author, title, site and link. Third-party sources remain under their own licences.</p> <code data-cite-text>Earnings-Quality Analysis. 51invest, 2026-11-23. https://invest.51invest.com/en/learn/earnings-quality-analysis/</code> <div class="cite-actions"> <button type="button" data-copy-cite>Copy citation</button> <span data-cite-status role="status" aria-live="polite"></span> </div> </section> <nav class="article-pager" aria-label="Previous and next in this station"> <a href="/en/learn/industry-competition-and-business-models/"> <small>Previous</small> <strong>Industry Competition and Business Models</strong> </a> <a class="next" href="/en/learn/cash-flow-valuation-research-process/"> <small>Next</small> <strong>Cash-Flow Valuation: A Research Process</strong> </a> </nav> <p> <a class="button secondary" href="/en/"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class> <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>                </svg>Back to station </a> </p> </div> <aside class="article-aside" aria-label="Article information"> <section class="aside-card article-toc-aside"> <h2>Contents</h2> <ol> <li><a href="#section-1">Problem and output</a></li><li><a href="#section-2">Inputs and data requirements</a></li><li><a href="#section-3">Assumptions</a></li><li><a href="#section-4">Steps</a></li><li><a href="#section-5">Figure</a></li><li><a href="#section-6">Interpreting the result</a></li><li><a href="#section-7">Failure conditions</a></li><li><a href="#section-8">Verification</a></li><li><a href="#section-9">Reproduction</a></li><li><a href="#section-10">Knowledge-point review</a></li><li><a href="#section-21">Related</a></li><li><a href="#section-22">Figures in plain language</a></li><li><a href="#section-23">Exercises</a></li><li><a href="#section-24">Statistical and institutional background</a></li><li><a href="#section-25">Archival and documentary photographs</a></li><li><a href="#section-26">Source-to-claim map</a></li><li><a href="#section-27">Sources</a></li> </ol> </section> <section class="aside-card"> <h2>Learning objectives</h2> <ul> <li>Reconcile net income to operating cash flow, compute the conversion ratio, free cash flow and accrual ratio, and explain the gap</li><li>Audit non-GAAP adjustments and notes to spot restructuring that recurs year after year</li> </ul> </section> <section class="aside-card"> <h2>Required prerequisites</h2> <ul> <li> <a href="https://finance.51invest.com/en/learn/income-statement/">FIN-018 · The Income Statement</a> </li> </ul> </section> <section class="aside-card"> <h2>Recommended reading</h2> <ul> <li> <a href="https://finance.51invest.com/en/learn/accounting-equation/">FIN-017 · The Accounting Equation</a> </li><li> <a href="/en/learn/investment-research-process/">INV-005 · Building an Investment Research Process</a> </li><li> <a href="https://economics.51invest.com/research/en/learn/data-units-and-definitions/">RES-001 · Data Units and Statistical Definitions</a> </li> </ul> </section> <section class="aside-card"> <h2>AI review record</h2> <p class="muted"> There is no human sign-off; these states come from the AI-only editorial review. </p> <ul> <li> Facts and calculations : AI review passed </li><li> Subject : AI review passed </li><li> English : AI review passed </li><li> Page : AI review passed </li> </ul> <p class="muted"> Review date: 2026-11-26 </p> </section> <section class="aside-card"> <h2>Sources</h2> <div class="source"> <a href="https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide" rel="noopener noreferrer" target="_blank">Beginners&#39; Guide to Financial Statement</a> <p>U.S. Securities and Exchange Commission · U.S. Securities and Exchange Commission</p> <p>Accessed: 2026-10-30 · License: U.S. public information; copying and further distribution allowed</p> <p>Supports: The guide explains that a balance sheet shows assets, liabilities and equity at a point in time, an income statement reports revenue and expenses over a period, and a cash flow statement tracks cash inflows and outflows; cash flows are related but not equivalent to net income and adjust for non-cash items such as depreciation.</p> </div><div class="source"> <a href="https://www.sec.gov/divisions/corpfin/guidance/nongaapinterp.htm" rel="noopener noreferrer" target="_blank">Non-GAAP Financial Measures</a> <p>U.S. Securities and Exchange Commission · U.S. Securities and Exchange Commission, Division of Corporation Finance</p> <p>Accessed: 2026-10-30 · License: U.S. public information; copying and further distribution allowed</p> <p>Supports: The SEC states that non-GAAP measures are permitted if not misleading; they must be reconciled to the most comparable GAAP measure, GAAP must be presented with equal or greater prominence, and adjustments that exclude normal expenses or change accounting principles may be misleading.</p> </div><div class="source"> <a href="https://www.sec.gov/answers/reada10k.htm" rel="noopener noreferrer" target="_blank">How to Read a 10-K</a> <p>U.S. Securities and Exchange Commission · U.S. Securities and Exchange Commission</p> <p>Accessed: 2026-10-30 · License: U.S. public information; copying and further distribution allowed</p> <p>Supports: Item 7 MD&amp;A gives management&#39;s explanation of operating results, liquidity and critical accounting judgments, while the notes and audited financial statements support checking accounting policies.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/GC.REV.XGRT.GD.ZS" rel="noopener noreferrer" target="_blank">Revenue, excluding grants (% of GDP) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “Revenue, excluding grants (% of GDP)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/GC.TAX.OTHR.RV.ZS" rel="noopener noreferrer" target="_blank">Other taxes (% of revenue) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “Other taxes (% of revenue)” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/IC.BRE.LB.P1" rel="noopener noreferrer" target="_blank">B-READY: Labor Pillar 1: Quality of Labor Regulations — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “B-READY: Labor Pillar 1: Quality of Labor Regulations” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/IC.BRE.TX.P1" rel="noopener noreferrer" target="_blank">B-READY: Taxation Pillar 1: Quality of Regulations on Taxation — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>Accessed: 2026-12-19 · License: World Bank Open Data terms of use; cite-only</p> <p>Supports: The World Bank Open Data indicator “B-READY: Taxation Pillar 1: Quality of Regulations on Taxation” provides a cross-country statistical definition and data entry point for background checking; dated figures and judgements in the article remain attributed to its existing sources.</p> </div> </section> <section class="aside-card"> <h2>Background entries</h2> <p class="muted"> These links help further reading only; they do not replace the evidence above. Specific figures and judgements still rest on the sources listed above. </p> <div class="source"> <a href="https://www.investor.gov/" rel="noopener noreferrer" target="_blank">Investor.gov</a> <p>U.S. Securities and Exchange Commission · SEC</p> <p>Accessed: 2026-11-25 · License: U.S. Government work</p> </div><div class="source"> <a href="https://www.cfainstitute.org/en/membership/professional-development/refresher-readings" rel="noopener noreferrer" target="_blank">Refresher readings</a> <p>CFA Institute · CFA Institute</p> <p>Accessed: 2026-11-25 · License: CFA Institute terms</p> </div><div class="source"> <a href="https://www.finra.org/investors" rel="noopener noreferrer" target="_blank">FINRA investor education</a> <p>FINRA · FINRA</p> <p>Accessed: 2026-11-25 · License: FINRA terms of use</p> </div> </section> </aside> </div> </article><script type="module">var e=document.querySelector(`[data-reading-progress] span`),t=document.querySelector(`article`);if(e&&t){let n=()=>{let n=t.offsetTop,r=t.offsetHeight-window.innerHeight,i=r>0?(window.scrollY-n)/r:0;e.style.width=`${Math.min(1,Math.max(0,i))*100}%`};window.addEventListener(`scroll`,n,{passive:!0}),window.addEventListener(`resize`,n),n()}var n=document.querySelector(`[data-copy-cite]`),r=document.querySelector(`[data-cite-text]`),i=document.querySelector(`[data-cite-status]`);n?.addEventListener(`click`,async()=>{if(!r)return;let e=r.textContent?.trim()??``;try{await navigator.clipboard.writeText(e),i&&(i.textContent=document.documentElement.lang===`en`?`Copied`:`已复制`)}catch{i&&(i.textContent=document.documentElement.lang===`en`?`Copy failed; select the text manually.`:`复制失败，请手动选择文字。`)}window.setTimeout(()=>{i&&(i.textContent=``)},2500)});</script>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div class="footer-brand"> <span class="footer-mascot"><img src="/_astro/neutral-96.C_O3EMQo.webp" srcset="/_astro/neutral-96.C_O3EMQo.webp 96w, /_astro/neutral-192.DqZtmO9K.webp 192w" sizes="28px" width="28" height="28" alt class="mascot" loading="lazy" decoding="async"></span> <div> <strong>51Invest</strong> <p class="footer-note">A free, non-commercial knowledge site. Sources and definitions are stated; nothing here is investment advice. Review is AI-only and never presented as human sign-off or external peer review.</p> </div> </div> <nav class="footer-links" aria-label="Footer links"> <a href="https://51invest.com/en/">Home</a><a href="https://51invest.com/en/contents/">Content map</a><a href="https://51invest.com/en/topics/">Topics</a><a href="https://51invest.com/en/glossary/">Glossary</a><a href="https://51invest.com/en/search/">Search</a><a href="https://charts.51invest.com/en/">Charts</a><a href="https://curriculum.51invest.com/en/">Curriculum</a><a href="https://ai.51invest.com/en/">AI tools</a><a href="https://51invest.com/en/image-credits/">Image credits</a><a href="https://51invest.com/en/about/">About</a><a href="https://51invest.com/en/method/">Method</a><a href="https://51invest.com/en/corrections/">Corrections</a><a href="https://51invest.com/en/privacy/">Privacy</a><a href="https://nav.51invest.com/">Directory</a> </nav> </div> </footer> <nav class="core-mobile-nav" aria-label="Quick navigation"> <a class="core-mobile-link" href="https://51invest.com/en/" aria-label="Home" title="Home"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>    <path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path>             </svg> <span>Home</span> </a><a class="core-mobile-link" href="https://economics.51invest.com/en/" aria-label="Economics" title="Economics"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>Economics</span> </a><a class="core-mobile-link" href="https://curriculum.51invest.com/en/" aria-label="Curriculum" title="Curriculum"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>               </svg> <span>Curriculum</span> </a><a class="core-mobile-link" href="https://charts.51invest.com/en/" aria-label="Charts" title="Charts"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>Charts</span> </a><a class="core-mobile-link" href="https://ai.51invest.com/en/" aria-label="AI Tools" title="AI Tools"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>                <path d="M9 3h6"></path><path d="M10 3v5L5 17a3 3 0 0 0 2.6 4h8.8a3 3 0 0 0 2.6-4L14 8V3"></path><path d="M7 15h10"></path> </svg> <span>AI Tools</span> </a> </nav><script type="module">var e=document.documentElement,t=[`auto`,`light`,`dark`],n=matchMedia(`(prefers-color-scheme: dark)`),r=()=>{let t=e.dataset.themeMode;return t===`light`||t===`dark`?t:`auto`},i=()=>{let e=location.hostname.toLowerCase();return e===`51invest.com`||e.endsWith(`.51invest.com`)?`; Domain=.51invest.com`:``},a=e=>{try{localStorage.setItem(`51invest-theme`,e)}catch{}try{let t=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-theme=${e}; Path=/; Max-Age=31536000; SameSite=Lax${i()}${t}`}catch{}},o=e=>{document.querySelectorAll(`[data-theme-toggle]`).forEach(t=>{let n=t.dataset[`label${e[0].toUpperCase()}${e.slice(1)}`];n&&(t.setAttribute(`aria-label`,n),t.setAttribute(`title`,n))})},s=t=>{e.dataset.themeMode=t,e.dataset.theme=t===`auto`?n.matches?`dark`:`light`:t,a(t),o(t)};o(r()),document.querySelectorAll(`[data-theme-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{s(t[(t.indexOf(r())+1)%t.length])})}),n.addEventListener(`change`,()=>{r()===`auto`&&(e.dataset.theme=n.matches?`dark`:`light`)}),document.querySelectorAll(`[data-language-link]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.languageLink;if(t===`zh`||t===`en`){try{localStorage.setItem(`51invest-language`,JSON.stringify(t))}catch{}try{let e=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-language=${t}; Path=/; Max-Age=31536000; SameSite=Lax${i()}${e}`}catch{}}})});</script> </body> </html>
