@@ -7,6 +7,7 @@
   <url><loc>https://invest.51invest.com/en/learn/asset-allocation-and-risk-budgeting/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/behavior-biases-and-investment-discipline/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/behavioral-biases-and-investment-journal/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/behavioral-premortem-investment-journal-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/cash-flow-valuation-research-process/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/choosing-an-investment-benchmark/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/comparability-in-relative-valuation/</loc></url>
@@ -19,8 +20,10 @@
   <url><loc>https://invest.51invest.com/en/learn/education-funding-target-date-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/esg-data-rating-disclosure-portfolio-construction-conflicts/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/esg-scoring-greenwashing-2026/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/execution-algorithms-market-impact-tca-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/factor-construction-data-mining-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/factor-crowding-alpha-collective-risk-deleveraging/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/factor-crowding-capacity-risk-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/factor-strategies-economic-interpretation/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/fees-compounding-drag-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/fiduciary-client-suitability-ethics-2026/</loc></url>
@@ -58,17 +61,23 @@
   <url><loc>https://invest.51invest.com/en/learn/macro-to-assets-growth-inflation-policy/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/momentum-crash-risk-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/opening-closing-auctions-execution/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/performance-attribution-allocation-selection-currency-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/performance-attribution-allocation-selection/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/performance-attribution-benchmark-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/performance-evaluation-and-attribution/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/portfolio-stress-testing-liquidity-rates-credit-fx-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/position-sizing-and-rebalancing/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/quality-of-earnings-working-capital-forensics-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/real-returns-and-purchasing-power/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/responsible-investing-and-professional-practice/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/responsible-investment-and-professional-ethics/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/retirement-decumulation-sequence-returns-risk-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/return-risk-and-cost-tradeoffs/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/reverse-valuation-and-expectations/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/risk-budgeting-rebalancing-policy-2026/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/scenario-position-sizing-kelly-constraints-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/sixty-forty-2022-correlation/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/stewardship-proxy-voting-engagement-evidence-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/strategy-correlation-diversification/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/strategy-return-sources-beta-factors-capacity/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/tail-hedging-cost-carry-2026/</loc></url>
@@ -79,6 +88,7 @@
   <url><loc>https://invest.51invest.com/en/learn/trade-execution-and-slippage/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/transaction-cost-analysis-impact-slippage-vwap-twap/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/trend-price-and-volume/</loc></url>
+  <url><loc>https://invest.51invest.com/en/learn/valuation-reflexivity-growth-discount-rate-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/valuation-sensitivity-and-scenarios/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/value-growth-style-cycle-2026/</loc></url>
   <url><loc>https://invest.51invest.com/en/learn/wirecard-2020-escrow-audit-supervisory-perimeter/</loc></url>
@@ -88,6 +98,7 @@
   <url><loc>https://invest.51invest.com/learn/asset-allocation-and-risk-budgeting/</loc></url>
   <url><loc>https://invest.51invest.com/learn/behavior-biases-and-investment-discipline/</loc></url>
   <url><loc>https://invest.51invest.com/learn/behavioral-biases-and-investment-journal/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/behavioral-premortem-investment-journal-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/cash-flow-valuation-research-process/</loc></url>
   <url><loc>https://invest.51invest.com/learn/choosing-an-investment-benchmark/</loc></url>
   <url><loc>https://invest.51invest.com/learn/comparability-in-relative-valuation/</loc></url>
@@ -100,8 +111,10 @@
   <url><loc>https://invest.51invest.com/learn/education-funding-target-date-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/esg-data-rating-disclosure-portfolio-construction-conflicts/</loc></url>
   <url><loc>https://invest.51invest.com/learn/esg-scoring-greenwashing-2026/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/execution-algorithms-market-impact-tca-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/factor-construction-data-mining-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/factor-crowding-alpha-collective-risk-deleveraging/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/factor-crowding-capacity-risk-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/factor-strategies-economic-interpretation/</loc></url>
   <url><loc>https://invest.51invest.com/learn/fees-compounding-drag-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/fiduciary-client-suitability-ethics-2026/</loc></url>
@@ -139,17 +152,23 @@
   <url><loc>https://invest.51invest.com/learn/macro-to-assets-growth-inflation-policy/</loc></url>
   <url><loc>https://invest.51invest.com/learn/momentum-crash-risk-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/opening-closing-auctions-execution/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/performance-attribution-allocation-selection-currency-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/performance-attribution-allocation-selection/</loc></url>
   <url><loc>https://invest.51invest.com/learn/performance-attribution-benchmark-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/performance-evaluation-and-attribution/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/portfolio-stress-testing-liquidity-rates-credit-fx-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/position-sizing-and-rebalancing/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/quality-of-earnings-working-capital-forensics-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/real-returns-and-purchasing-power/</loc></url>
   <url><loc>https://invest.51invest.com/learn/responsible-investing-and-professional-practice/</loc></url>
   <url><loc>https://invest.51invest.com/learn/responsible-investment-and-professional-ethics/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/retirement-decumulation-sequence-returns-risk-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/return-risk-and-cost-tradeoffs/</loc></url>
   <url><loc>https://invest.51invest.com/learn/reverse-valuation-and-expectations/</loc></url>
   <url><loc>https://invest.51invest.com/learn/risk-budgeting-rebalancing-policy-2026/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/scenario-position-sizing-kelly-constraints-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/sixty-forty-2022-correlation/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/stewardship-proxy-voting-engagement-evidence-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/strategy-correlation-diversification/</loc></url>
   <url><loc>https://invest.51invest.com/learn/strategy-return-sources-beta-factors-capacity/</loc></url>
   <url><loc>https://invest.51invest.com/learn/tail-hedging-cost-carry-2026/</loc></url>
@@ -160,6 +179,7 @@
   <url><loc>https://invest.51invest.com/learn/trade-execution-and-slippage/</loc></url>
   <url><loc>https://invest.51invest.com/learn/transaction-cost-analysis-impact-slippage-vwap-twap/</loc></url>
   <url><loc>https://invest.51invest.com/learn/trend-price-and-volume/</loc></url>
+  <url><loc>https://invest.51invest.com/learn/valuation-reflexivity-growth-discount-rate-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/valuation-sensitivity-and-scenarios/</loc></url>
   <url><loc>https://invest.51invest.com/learn/value-growth-style-cycle-2026/</loc></url>
   <url><loc>https://invest.51invest.com/learn/wirecard-2020-escrow-audit-supervisory-perimeter/</loc></url>
